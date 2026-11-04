@@ -58,7 +58,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
   const coreY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const coreScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
-  const coreLift = useTransform([coreY, land], ([cy, l]: number[]) => cy + (1 - l) * -190);
+  const coreLift = useTransform([coreY, land], ([cy, l]: number[]) => cy + (1 - l) * -300);
   const coreGrow = useTransform([coreScale, land], ([cs, l]: number[]) => cs * (1 + (1 - l) * 0.1));
 
   return (
