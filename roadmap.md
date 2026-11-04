@@ -5,3 +5,4 @@
 - [x] Hero title echo: reduce overlap, white slices stacked below title
 - [x] Expertise: EXPERTISE dissolves slowly right-to-left by letter, subtitle words follow once it's gone
 - [x] Landing strips: single direction (up), left-to-right order, slower
+- [x] Landing hero: echo narrowed and lifted clear of sphere, telemetry and reticle; pills no longer clipped
