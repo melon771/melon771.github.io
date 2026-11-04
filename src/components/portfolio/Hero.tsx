@@ -80,35 +80,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <motion.span style={{ left: dotX }} className="absolute top-1 h-3 w-3 rounded-full bg-primary" />
         </div>
 
-        {/* left telemetry */}
-        <div className="absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col gap-4 md:flex">
-          <div className="flex h-24 items-end gap-1">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="animate-eq h-full w-1.5 bg-primary" style={{ animationDelay: `${i * 0.13}s` }} />
-            ))}
-          </div>
-          <div className="hud space-y-2 text-[10px] text-muted-foreground [writing-mode:vertical-rl]">
-            <p>SYS_LATENCY: <span className="text-primary">0.4ms</span></p>
-            <p>EVENTS: <span className="text-primary">50K+/s</span></p>
-            <p>LOC: IIT_BOMBAY</p>
-          </div>
-        </div>
-
-        {/* right reticle */}
-        <motion.div
-          style={{ rotate: spin, scale: reticleScale }}
-          className="absolute right-6 top-1/2 hidden h-24 w-24 -translate-y-1/2 md:block"
-        >
-          <svg viewBox="0 0 100 100" className="h-full w-full text-primary">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
-            <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="1" />
-            <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeWidth="1" />
-            <circle cx="50" cy="20" r="4" fill="currentColor" />
-          </svg>
-          <p className="hud mt-2 text-center text-[9px] text-muted-foreground">SCROLL_GYRO</p>
-        </motion.div>
-
+        {/* center content */}
         <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center">
           <motion.p
             initial={{ opacity: 0 }}
