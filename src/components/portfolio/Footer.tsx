@@ -31,8 +31,10 @@ export function Footer() {
       <div className="checker h-4" />
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
         <p className="display-title text-xl tracking-widest md:text-2xl">Ready to build?</p>
-        <div className="relative mt-4">
-          <div className="display-title pointer-events-none relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
+        <div className="relative mt-10">
+          <div className="display-title pointer-events-none relative flex h-[26vw] items-center justify-center whitespace-nowrap text-[19vw] leading-none text-primary">
+            <span className="display-tall inline-block">Contact me</span>
+          </div>
           <motion.button
             onClick={copy}
             style={{ x: bx, y: by, rotate: br }}

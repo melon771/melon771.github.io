@@ -44,11 +44,11 @@ function Marquee() {
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-40%"]);
   const tape = useTransform(scrollYProgress, [0, 1], ["-20%", "10%"]);
   return (
-    <div ref={ref} className="relative overflow-hidden py-16">
+    <div ref={ref} className="relative overflow-hidden py-[11vw]">
       <motion.div style={{ x: tape }} className="caution absolute left-0 top-6 h-8 w-[140%] -rotate-3" />
-      <motion.div style={{ x }} className="display-title flex whitespace-nowrap text-[22vw] md:text-[15vw]">
+      <motion.div style={{ x }} className="display-title flex whitespace-nowrap text-[28vw] md:text-[19vw]">
         {Array.from({ length: 4 }).map((_, i) => (
-          <span key={i} className="flex items-center gap-[4vw] pr-[4vw]">
+          <span key={i} className="display-tall flex items-center gap-[4vw] pr-[4vw]">
             Projects <span className="text-primary">✦</span> Experience <span className="text-primary">✦</span>
           </span>
         ))}
