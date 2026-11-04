@@ -64,7 +64,7 @@ export function Hero({ ready }: { ready: boolean }) {
               </div>
             ))}
           </motion.div>
-          <motion.span style={{ left: dotX }} className="absolute top-1 h-3 w-3 rounded-full bg-primary" />
+
         </div>
 
         {/* center content */}
