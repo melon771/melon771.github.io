@@ -9,13 +9,14 @@ function icosahedron() {
     [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
     [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
   ].map(([x, y, z]) => {
+    if (x === undefined || y === undefined || z === undefined) return [0, 0, 0] as const;
     const l = Math.hypot(x, y, z);
-    return [x / l, y / l, z / l];
+    return [x / l, y / l, z / l] as const;
   });
   const edges: [number, number][] = [];
   for (let i = 0; i < 12; i++)
     for (let j = i + 1; j < 12; j++) {
-      const d = Math.hypot(v[i][0] - v[j][0], v[i][1] - v[j][1], v[i][2] - v[j][2]);
+      const d = Math.hypot(v[i]![0] - v[j]![0], v[i]![1] - v[j]![1], v[i]![2] - v[j]![2]);
       if (d < 1.1) edges.push([i, j]);
     }
   return { v, edges };
@@ -58,13 +59,13 @@ export function TensorCore() {
       ctx.clearRect(0, 0, W, H);
       const ay = t * 0.35 + mouse.x, ax = 0.35 + mouse.y;
       const project = (p: number[], scale = 1) => {
-        let [x, y, z] = p.map((n) => n * scale);
+        let [x, y, z] = p.map((n) => n * scale) as [number, number, number];
         const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
         [x, z] = [x * cy1 + z * sy1, -x * sy1 + z * cy1];
         const cx1 = Math.cos(ax), sx1 = Math.sin(ax);
         [y, z] = [y * cx1 - z * sx1, y * sx1 + z * cx1];
         const f = 3 / (3 + z);
-        return [cx + x * R * f, cy + y * R * f, z, f];
+        return [cx + x * R * f, cy + y * R * f, z, f] as [number, number, number, number];
       };
       // glow
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
@@ -81,10 +82,10 @@ export function TensorCore() {
       ctx.lineWidth = 1.5 * devicePixelRatio;
       ctx.strokeStyle = white;
       edges.forEach(([a, b]) => {
-        ctx.globalAlpha = 0.35 + 0.5 * ((morph[a][3] + morph[b][3]) / 2 - 0.7);
+        ctx.globalAlpha = 0.35 + 0.5 * ((morph[a]![3] + morph[b]![3]) / 2 - 0.7);
         ctx.beginPath();
-        ctx.moveTo(morph[a][0], morph[a][1]);
-        ctx.lineTo(morph[b][0], morph[b][1]);
+        ctx.moveTo(morph[a]![0], morph[a]![1]);
+        ctx.lineTo(morph[b]![0], morph[b]![1]);
         ctx.stroke();
       });
       ctx.globalAlpha = 1;
@@ -94,7 +95,7 @@ export function TensorCore() {
         if (i % 3) return;
         const k = (t * 0.6 + i * 0.13) % 1;
         ctx.beginPath();
-        ctx.arc(morph[a][0] + (morph[b][0] - morph[a][0]) * k, morph[a][1] + (morph[b][1] - morph[a][1]) * k, 3 * devicePixelRatio, 0, 7);
+        ctx.arc(morph[a]![0] + (morph[b]![0] - morph[a]![0]) * k, morph[a]![1] + (morph[b]![1] - morph[a]![1]) * k, 3 * devicePixelRatio, 0, 7);
         ctx.fill();
       });
       morph.forEach((m) => {
@@ -111,7 +112,7 @@ export function TensorCore() {
         ctx.strokeStyle = gold;
         ctx.globalAlpha = 0.7;
         ctx.beginPath();
-        const pts: number[][] = [];
+        const pts: [number, number, number, number][] = [];
         for (let i = 0; i <= 64; i++) {
           const a = (i / 64) * Math.PI * 2;
           const x = Math.cos(a) * ring.r, y0 = Math.sin(a) * ring.r;
@@ -126,7 +127,7 @@ export function TensorCore() {
         ctx.globalAlpha = 1;
         for (let k = 0; k < 3; k++) {
           const idx = Math.floor(((t * 0.15 * (ri + 1) + k / 3) % 1) * 64);
-          const p = pts[idx];
+          const p = pts[idx]!;
           ctx.fillStyle = gold;
           ctx.beginPath();
           ctx.arc(p[0], p[1], 5 * devicePixelRatio, 0, 7);
@@ -138,7 +139,7 @@ export function TensorCore() {
       anchors.forEach((vi, li) => {
         const el = labelRefs.current[li];
         if (!el) return;
-        const m = morph[vi];
+        const m = morph[vi]!;
         el.style.transform = `translate(${m[0] / devicePixelRatio}px, ${m[1] / devicePixelRatio}px) translate(-50%, -160%)`;
         el.style.opacity = String(Math.max(0.25, Math.min(1, (m[3] - 0.6) * 2.5)));
       });

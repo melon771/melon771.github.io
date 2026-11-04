@@ -18,16 +18,16 @@ export function ServerArt() {
   );
 }
 export function DagArt() {
-  const nodes = [
+  const nodes: [number, number][] = [
     [40, 70], [110, 30], [110, 110], [190, 70], [260, 35], [260, 105],
   ];
-  const edges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5]];
+  const edges: [number, number][] = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5]];
   const hex = (x: number, y: number) =>
     Array.from({ length: 6 }, (_, i) => `${x + 18 * Math.cos((Math.PI / 3) * i)},${y + 18 * Math.sin((Math.PI / 3) * i)}`).join(" ");
   return (
     <svg viewBox="0 0 300 140" className="h-full w-full">
       {edges.map(([a, b]) => (
-        <line key={`${a}${b}`} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} className="stroke-foreground" strokeWidth="2" />
+        <line key={`${a}${b}`} x1={nodes[a]![0]} y1={nodes[a]![1]} x2={nodes[b]![0]} y2={nodes[b]![1]} className="stroke-foreground" strokeWidth="2" />
       ))}
       {nodes.map(([x, y], i) => (
         <polygon key={i} points={hex(x, y)} className={i === 3 ? "fill-primary" : "fill-background stroke-primary"} strokeWidth="3" />
