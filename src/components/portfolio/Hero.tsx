@@ -26,7 +26,6 @@ export function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const rulerX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const dotX = useTransform(scrollYProgress, [0, 1], ["63%", "20%"]);
   // After the frame zooms to full size, the core rises from below and settles
   // overlapping the bottom of the title (matches the reference recording).
   const land = useMotionValue(0);
