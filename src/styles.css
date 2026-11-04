@@ -62,7 +62,7 @@
   --color-forest: var(--forest);
   --color-lime: var(--lime);
   --color-ink: var(--ink);
-  --font-display: "Anton", "Bebas Neue", sans-serif;
+  --font-display: "Big Shoulders Display", "Anton", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
