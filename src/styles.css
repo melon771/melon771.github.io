@@ -148,6 +148,14 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
   /* tight box: cap-height line-height so the layout box hugs the ink before stretching */
   line-height: 0.72;
 }
+/* Landing-page hero title keeps its original pre-font-change lettering (Anton),
+   while every other heading uses the display font. */
+@utility hero-title {
+  font-family: "Anton", "Bebas Neue", sans-serif;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
 @utility hud { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 
 @utility squeezed {
