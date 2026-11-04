@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { WipeProvider } from "@/components/StripWipe";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {

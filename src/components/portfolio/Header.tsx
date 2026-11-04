@@ -1,9 +1,18 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useWipe } from "@/components/StripWipe";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const { runWipe } = useWipe();
+  // Menu picks close the screen with the strips, then open the new page in reverse order.
+  const go = (run: () => void) => (e: MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    void runWipe(run);
+  };
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-10">
       <div className="flex items-center gap-4">
@@ -39,16 +48,16 @@ export function Header() {
             exit={{ opacity: 0, y: -10 }}
             className="absolute left-5 top-16 flex flex-col gap-1 rounded-3xl border border-primary bg-background p-5 md:left-10"
           >
-            <Link to="/about" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+            <Link to="/about" onClick={go(() => navigate({ to: "/about" }))} className="display-title text-4xl transition-colors hover:text-primary">
               About
             </Link>
-            <Link to="/" hash="expertise" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+            <Link to="/" hash="expertise" onClick={go(() => navigate({ to: "/", hash: "expertise" }))} className="display-title text-4xl transition-colors hover:text-primary">
               Expertise
             </Link>
-            <Link to="/" hash="projects" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+            <Link to="/" hash="projects" onClick={go(() => navigate({ to: "/", hash: "projects" }))} className="display-title text-4xl transition-colors hover:text-primary">
               Projects
             </Link>
-            <Link to="/" hash="contact" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+            <Link to="/" hash="contact" onClick={go(() => navigate({ to: "/", hash: "contact" }))} className="display-title text-4xl transition-colors hover:text-primary">
               Contact
             </Link>
           </motion.nav>
