@@ -78,15 +78,15 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* Diagonal staircase: each row's edge sweeps right, top rows first, forming clean steps */}
+      {/* Roll-up: horizontal strips slide up and off the top, top strip first, like a segmented blind */}
       {Array.from({ length: ROWS }).map((_, r) => (
         <motion.div
           key={r}
           className="absolute left-0 w-full bg-primary"
-          style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%`, transformOrigin: "right" }}
-          initial={{ scaleX: 1 }}
-          animate={wipe ? { scaleX: 0 } : { scaleX: 1 }}
-          transition={{ duration: 1.1, delay: r * 0.11, ease: [0.45, 0, 0.25, 1] }}
+          style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%` }}
+          initial={{ y: "0%" }}
+          animate={wipe ? { y: `-${(r + 1) * 105}%` } : { y: "0%" }}
+          transition={{ duration: 0.9, delay: r * 0.09, ease: [0.76, 0, 0.24, 1] }}
         />
       ))}
       <AnimatePresence>
