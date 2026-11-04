@@ -92,7 +92,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : {}}
-            transition={{ delay: 0.3 }}
+            transition={{ duration: 1, delay: 2.4 }}
             className="max-w-xl text-xs uppercase leading-relaxed text-muted-foreground md:text-sm"
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
