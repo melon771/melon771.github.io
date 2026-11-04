@@ -37,6 +37,8 @@ function Brackets({ side }: { side: "l" | "r" }) {
   );
 }
 
+const ROWS = 7;
+
 export function Preloader({ onDone }: { onDone: () => void }) {
   const [pct, setPct] = useState(0);
   const [wipe, setWipe] = useState(false);
@@ -64,7 +66,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         setWipe(true);
         onDone();
       }, 350);
-      const b = setTimeout(() => setGone(true), 2200);
+      const b = setTimeout(() => setGone(true), 2000);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
@@ -76,15 +78,15 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* 5-step staircase: rows retract to the top-right, bottom row first */}
-      {[0, 1, 2, 3, 4].map((i) => (
+      {/* Diagonal staircase: each row's edge sweeps right, top rows first, forming clean steps */}
+      {Array.from({ length: ROWS }).map((_, r) => (
         <motion.div
-          key={i}
+          key={r}
           className="absolute left-0 w-full bg-primary"
-          style={{ top: `${i * 20}%`, height: "20.4%", transformOrigin: "right" }}
+          style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%`, transformOrigin: "right" }}
           initial={{ scaleX: 1 }}
           animate={wipe ? { scaleX: 0 } : { scaleX: 1 }}
-          transition={{ duration: 1.1, delay: (4 - i) * 0.12, ease: [0.83, 0, 0.17, 1] }}
+          transition={{ duration: 1.1, delay: r * 0.11, ease: [0.45, 0, 0.25, 1] }}
         />
       ))}
       <AnimatePresence>
