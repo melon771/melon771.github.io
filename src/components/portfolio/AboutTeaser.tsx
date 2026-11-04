@@ -56,7 +56,10 @@ export function AboutTeaser() {
               alt="Yash Shende neon monogram"
               className="animate-glitch absolute object-contain"
               style={{
-                inset: "21% 24% 27% 24%",
+                width: "52%",
+                height: "52%",
+                left: "24%",
+                top: "20%",
                 filter: "drop-shadow(0 0 28px rgba(45,226,255,0.45))",
               }}
             />
