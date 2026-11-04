@@ -116,8 +116,8 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <motion.div
-          style={{ y: coreY, scale: coreScale }}
-          className="absolute bottom-[9%] left-1/2 z-20 h-[58%] w-[min(1150px,100%)] -translate-x-1/2"
+          style={{ y: coreLift, scale: coreGrow }}
+          className="absolute -bottom-[7%] left-1/2 z-20 h-[46%] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
