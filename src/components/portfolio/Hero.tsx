@@ -130,7 +130,7 @@ export function Hero({ ready }: { ready: boolean }) {
             >
               Yash Shende
             </motion.p>
-            <h1 className="display-title relative mt-2 flex h-[17vw] items-center justify-center whitespace-nowrap text-[12vw] text-primary">
+            <h1 className="display-title relative mt-2 flex h-[15vw] items-center justify-center whitespace-nowrap text-[10.5vw] text-primary">
               <Echo text="Software Developer" ready={ready} />
             </h1>
           </div>
@@ -138,7 +138,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreY, scale: coreScale }}
-          className="absolute bottom-[2%] left-1/2 z-0 h-[30%] w-[min(900px,100%)] -translate-x-1/2"
+          className="absolute bottom-[1%] left-1/2 z-20 h-[46%] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
