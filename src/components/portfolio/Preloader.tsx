@@ -49,7 +49,12 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         return n;
       });
     }, 45);
-    return () => clearInterval(t);
+    // Safety net: never hold the visitor on the loader longer than 3s.
+    const force = setTimeout(() => setPct(100), 3000);
+    return () => {
+      clearInterval(t);
+      clearTimeout(force);
+    };
   }, []);
 
   useEffect(() => {
@@ -69,7 +74,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
   if (gone) return null;
   return (
-    <div className="pointer-events-none fixed inset-0 z-[100]">
+    <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
       {/* 5-step staircase */}
       {[0, 1, 2, 3, 4].map((i) => (
         <motion.div
