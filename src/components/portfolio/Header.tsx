@@ -15,17 +15,22 @@ export function Header() {
           <span className="h-2 w-2 rounded-full bg-primary" /> SDE INTERN @ INMOBI <span className="text-primary">• IIT BOMBAY</span>
         </span>
       </div>
-      <Link to="/" aria-label="Home" className="absolute left-1/2 -translate-x-1/2">
+      <Link to="/" hash="" aria-label="Home" className="absolute left-1/2 -translate-x-1/2">
         <svg viewBox="0 0 40 40" className="h-9 w-9 animate-spin-slow text-primary">
           <polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="currentColor" strokeWidth="2" />
           <line x1="20" y1="2" x2="20" y2="38" stroke="currentColor" strokeWidth="1.5" />
           <polygon points="20,2 28,20 20,38 12,20" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </Link>
-      <a href="#contact" className="flex items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur">
+      <Link
+        to="/"
+        hash="contact"
+        onClick={() => setOpen(false)}
+        className="flex items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur"
+      >
         CONTACT
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
-      </a>
+      </Link>
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -34,16 +39,18 @@ export function Header() {
             exit={{ opacity: 0, y: -10 }}
             className="absolute left-5 top-16 flex flex-col gap-1 rounded-3xl border border-primary bg-background p-5 md:left-10"
           >
-            {[
-              ["About", "/about"],
-              ["Expertise", "/#expertise"],
-              ["Projects", "/#projects"],
-              ["Contact", "/#contact"],
-            ].map(([l, h]) => (
-              <a key={l} href={h} onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
-                {l}
-              </a>
-            ))}
+            <Link to="/about" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+              About
+            </Link>
+            <Link to="/" hash="expertise" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+              Expertise
+            </Link>
+            <Link to="/" hash="projects" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+              Projects
+            </Link>
+            <Link to="/" hash="contact" onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+              Contact
+            </Link>
           </motion.nav>
         )}
       </AnimatePresence>
