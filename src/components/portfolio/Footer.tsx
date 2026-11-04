@@ -32,7 +32,7 @@ export function Footer() {
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
         <p className="display-title text-xl tracking-widest md:text-2xl">Ready to build?</p>
         <div className="relative mt-4">
-          <div className="display-title relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
+          <div className="display-title pointer-events-none relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
           <motion.button
             onClick={copy}
             style={{ x: bx, y: by, rotate: br }}
@@ -44,7 +44,7 @@ export function Footer() {
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14">→</span>
           </motion.button>
         </div>
-        <nav className="hud mt-8 flex flex-wrap justify-center gap-4 text-xs">
+        <nav className="hud relative z-10 mt-8 flex flex-wrap justify-center gap-4 text-xs">
           <Link to="/" hash="" className="flex items-center gap-4 hover:text-primary">
             HOME
           </Link>
