@@ -4,31 +4,32 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
-function Sliced({ text, ready }: { text: string; ready: boolean }) {
+// Main title with white "echo" copies stacked beneath that collapse into it.
+function Echo({ text, ready }: { text: string; ready: boolean }) {
+  const ease = [0.16, 1, 0.3, 1] as const;
   return (
     <span className="relative inline-block">
-      <motion.span
-        className="block"
-        style={{ clipPath: "inset(0 0 50% 0)" }}
-        initial={{ y: 40, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {text}
-      </motion.span>
-      {Array.from({ length: 6 }).map((_, i) => (
+      {[5, 4, 3, 2, 1].map((k) => (
         <motion.span
-          key={i}
+          key={k}
           aria-hidden
-          className="absolute inset-0 block"
-          style={{ clipPath: `inset(${50 + i * 8.33}% 0 ${50 - (i + 1) * 8.33}% 0)` }}
-          initial={{ y: 80 + i * 30, opacity: 0, color: "var(--foreground)" }}
-          animate={ready ? { y: 0, opacity: 1, color: "var(--primary)" } : {}}
-          transition={{ duration: 0.7, delay: 0.7 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 block text-foreground"
+          style={{ clipPath: "inset(55% 0 0 0)" }}
+          initial={{ y: `${k * 14}%`, opacity: 0 }}
+          animate={ready ? { y: ["" + k * 14 + "%", "0%"], opacity: [1, 1, 0] } : {}}
+          transition={{ duration: 1.8, delay: 0.4 + (5 - k) * 0.08, ease, times: [0, 0.75, 1] }}
         >
           {text}
         </motion.span>
       ))}
+      <motion.span
+        className="relative block"
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={ready ? { opacity: 1, scale: 1 } : {}}
+        transition={{ duration: 1.8, delay: 0.3, ease }}
+      >
+        {text}
+      </motion.span>
     </span>
   );
 }
@@ -47,7 +48,11 @@ export function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section ref={ref} className="relative min-h-[110vh] px-3 pb-0 pt-20 md:px-8">
-      <div className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary">
+      <motion.div
+        initial={{ scale: 1.18, opacity: 0.6 }}
+        animate={ready ? { scale: 1, opacity: 1 } : {}}
+        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+        className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary">
         {/* ruler */}
         <div className="absolute inset-x-0 top-0 h-12 overflow-hidden">
           <motion.div style={{ x: rulerX }} className="flex w-[140%] justify-between px-10">
@@ -118,7 +123,7 @@ export function Hero({ ready }: { ready: boolean }) {
               Yash Shende
             </motion.p>
             <h1 className="display-title mt-2 text-[15vw] text-primary md:text-[11vw]">
-              <Sliced text="Software Engineer" ready={ready} />
+              <Echo text="Software Engineer" ready={ready} />
             </h1>
           </div>
         </div>
@@ -129,7 +134,7 @@ export function Hero({ ready }: { ready: boolean }) {
         >
           <TensorCore />
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

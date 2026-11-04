@@ -64,7 +64,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         setWipe(true);
         onDone();
       }, 350);
-      const b = setTimeout(() => setGone(true), 1600);
+      const b = setTimeout(() => setGone(true), 2200);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
@@ -76,15 +76,15 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* 5-step staircase */}
+      {/* 5-step staircase: rows retract to the top-right, bottom row first */}
       {[0, 1, 2, 3, 4].map((i) => (
         <motion.div
           key={i}
-          className="absolute top-0 h-full bg-primary"
-          style={{ left: `${i * 20}%`, width: "20.2%", transformOrigin: "top" }}
-          initial={{ scaleY: 1 }}
-          animate={wipe ? { scaleY: 0 } : { scaleY: 1 }}
-          transition={{ duration: 0.7, delay: (4 - i) * 0.09, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute left-0 w-full bg-primary"
+          style={{ top: `${i * 20}%`, height: "20.4%", transformOrigin: "right" }}
+          initial={{ scaleX: 1 }}
+          animate={wipe ? { scaleX: 0 } : { scaleX: 1 }}
+          transition={{ duration: 1.1, delay: (4 - i) * 0.12, ease: [0.83, 0, 0.17, 1] }}
         />
       ))}
       <AnimatePresence>
