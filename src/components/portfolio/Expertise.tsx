@@ -15,8 +15,33 @@ const OTHER = [
   { n: "04", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
 ];
 
+function SweepChar({ ch, i, n, progress, fadeIn, fadeOut }: {
+  ch: string; i: number; n: number; progress: MotionValue<number>;
+  fadeIn: [number, number]; fadeOut: [number, number];
+}) {
+  const fi = fadeIn[0] + (fadeIn[1] - fadeIn[0]) * (i / n);
+  const fo = fadeOut[0] + (fadeOut[1] - fadeOut[0]) * ((n - 1 - i) / n);
+  const opacity = useTransform(progress, [fi, fi + 0.04, fo, fo + 0.04], [0, 1, 1, 0]);
+  const y = useTransform(progress, [fi, fi + 0.04], ["0.15em", "0em"]);
+  return <motion.span style={{ opacity, y }} className="inline-block will-change-transform">{ch === " " ? " " : ch}</motion.span>;
+}
+
+function SweepWords({ text, progress, fadeIn, fadeOut, className }: {
+  text: string; progress: MotionValue<number>;
+  fadeIn: [number, number]; fadeOut: [number, number]; className?: string;
+}) {
+  const words = text.split(" ");
+  return (
+    <span className={className}>
+      {words.map((w, i) => (
+        <SweepChar key={i} ch={w} i={i} n={words.length} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} />
+      ))}
+    </span>
+  );
+}
+
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const start = 0.5 + i * 0.12;
+  const start = 0.34 + i * 0.08;
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
   const y = useTransform(progress, [start, start + 0.28], ["110vh", "0vh"], { ease });
   const rotate = useTransform(progress, [start, start + 0.28], [14, (i - 1) * 7], { ease });
