@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yash Shende — Software Engineer" },
+      { title: "Yash Shende — Software Developer" },
       { name: "description", content: "Portfolio of Yash Shende, IIT Bombay, incoming SDE at InMobi." },
       { name: "author", content: "Yash Shende" },
       { property: "og:type", content: "website" },

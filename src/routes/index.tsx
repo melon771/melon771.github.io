@@ -23,9 +23,9 @@ const BOOT_HASH = (() => {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Yash Shende — Software Engineer | IIT Bombay" },
+      { title: "Yash Shende — Software Developer | IIT Bombay" },
       { name: "description", content: "Low-latency backends and multi-agent AI systems. IIT Bombay, incoming SDE intern at InMobi." },
-      { property: "og:title", content: "Yash Shende — Software Engineer" },
+      { property: "og:title", content: "Yash Shende — Software Developer" },
       { property: "og:description", content: "Low-latency backends and multi-agent AI systems by Yash Shende." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
