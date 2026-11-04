@@ -8,6 +8,7 @@ import { Expertise } from "@/components/portfolio/Expertise";
 import { Projects } from "@/components/portfolio/Projects";
 import { Toolbox } from "@/components/portfolio/Toolbox";
 import { Footer } from "@/components/portfolio/Footer";
+import { useWipe } from "@/components/StripWipe";
 
 // The hash the document itself was opened with, read from the navigation entry so
 // a lazily loaded route module can't mistake an in-app jump for a direct landing load.
@@ -40,6 +41,9 @@ function Index() {
   const navigate = useNavigate();
   const hash = useRouterState({ select: (s) => s.location.hash });
   const first = useRef(true);
+  const { phase } = useWipe();
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   useEffect(() => {
     const isBoot = first.current;
@@ -56,7 +60,12 @@ function Index() {
 
     if (hash) {
       const id = decodeURIComponent(hash);
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Mid-wipe the jump has to be instant: a smooth glide would still be
+      // running while the strips lift off the new page.
+      document.getElementById(id)?.scrollIntoView({
+        behavior: phaseRef.current === "idle" ? "smooth" : "auto",
+        block: "start",
+      });
     }
   }, [hash, navigate]);
 

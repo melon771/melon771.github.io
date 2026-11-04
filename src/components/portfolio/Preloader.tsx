@@ -66,7 +66,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         setWipe(true);
         onDone();
       }, 350);
-      const b = setTimeout(() => setGone(true), 2900);
+      const b = setTimeout(() => setGone(true), 3800);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
@@ -82,11 +82,11 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       {Array.from({ length: COLS }).map((_, c) => (
         <motion.div
           key={c}
-          className="absolute top-0 h-full bg-primary"
+          className="absolute top-0 h-full border-r-[3px] border-background/25 bg-primary shadow-[inset_-18px_0_28px_-16px_var(--color-background)]"
           style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
           initial={{ y: "0%" }}
           animate={wipe ? { y: "-108%" } : { y: "0%" }}
-          transition={{ duration: 1.25, delay: c * 0.14, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 1.6, delay: 0.25 + c * 0.22, ease: [0.65, 0, 0.35, 1] }}
         />
       ))}
       <AnimatePresence>
