@@ -12,9 +12,9 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
     <span className="relative inline-block">
       <motion.span
         className="relative block"
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={ready ? { opacity: 1, scale: 1 } : {}}
-        transition={{ duration: 1.8, delay: 0.3, ease }}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.1, ease }}
       >
         {text}
       </motion.span>
@@ -30,9 +30,9 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
             key={i}
             className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
             style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
-            initial={{ y: `${0.16 + i * 0.08}em`, opacity: 0 }}
-            animate={ready ? { y: [`${0.16 + i * 0.08}em`, `${i * 0.08}em`, `${i * 0.08}em`, `${-0.1}em`], opacity: [0, 1, 1, 0] } : {}}
-            transition={{ duration: 4.6, delay: 0.5 + i * 0.12, times: [0, 0.26, 0.72, 1], ease: "easeInOut" }}
+            initial={{ y: `${i * 0.08}em`, opacity: 1 }}
+            animate={ready ? { y: "-0.62em", opacity: 0 } : {}}
+            transition={{ duration: 1.4, delay: 2.3 + i * 0.1, ease: [0.65, 0, 0.35, 1] }}
           >
             {text}
           </motion.span>
@@ -47,26 +47,26 @@ export function Hero({ ready }: { ready: boolean }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const rulerX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
   const dotX = useTransform(scrollYProgress, [0, 1], ["63%", "20%"]);
-  // The core lands on top of the title, then eases down out of the letters
-  // once the page is fully revealed.
+  // After the frame zooms to full size, the core rises from below and settles
+  // overlapping the bottom of the title (matches the reference recording).
   const land = useMotionValue(0);
   useEffect(() => {
     if (!ready) return;
-    const controls = animate(land, 1, { duration: 1.9, delay: 1.8, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(land, 1, { duration: 1.8, delay: 2.4, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [ready, land]);
 
   const coreY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const coreScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
-  const coreLift = useTransform([coreY, land], (v: number[]) => (v[0] ?? 0) + (1 - (v[1] ?? 1)) * -300);
-  const coreGrow = useTransform([coreScale, land], (v: number[]) => (v[0] ?? 1) * (1 + (1 - (v[1] ?? 1)) * 0.1));
+  const coreLift = useTransform([coreY, land], (v: number[]) => (v[0] ?? 0) + (1 - (v[1] ?? 1)) * 420);
+  const coreGrow = useTransform([coreScale, land], (v: number[]) => (v[0] ?? 1) * (1 - (1 - (v[1] ?? 1)) * 0.08));
 
   return (
     <section ref={ref} className="relative min-h-[110vh] px-3 pb-0 pt-20 md:px-8">
       <motion.div
-        initial={{ scale: 1.18, opacity: 0.6 }}
-        animate={ready ? { scale: 1, opacity: 1 } : {}}
-        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ scale: 0.58, borderColor: "transparent" }}
+        animate={ready ? { scale: 1, borderColor: "var(--color-primary)" } : {}}
+        transition={{ duration: 2.2, delay: 0.6, ease: [0.65, 0, 0.35, 1] }}
         className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary">
         {/* ruler */}
         <div className="absolute inset-x-0 top-0 h-12 overflow-hidden">
@@ -117,7 +117,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreLift, scale: coreGrow }}
-          className="absolute -bottom-[7%] left-1/2 z-20 h-[46%] w-[min(1150px,100%)] -translate-x-1/2"
+          className="absolute -bottom-[12%] left-1/2 z-20 h-[62%] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
