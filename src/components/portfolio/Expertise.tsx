@@ -52,11 +52,13 @@ function SweepWords({ text, progress, fadeIn, fadeOut, className, inDur, outDur 
 }
 
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const start = 0.5 + i * 0.08;
+  // Cards only start rising once every subtitle letter is fully opaque (~0.60).
+  const start = 0.6 + i * 0.05;
+  const dur = 0.26;
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-  const y = useTransform(progress, [start, start + 0.28], ["110vh", "0vh"], { ease });
-  const rotate = useTransform(progress, [start, start + 0.28], [14, (i - 1) * 7], { ease });
-  const scale = useTransform(progress, [start, start + 0.28], [0.9, 1], { ease });
+  const y = useTransform(progress, [start, start + dur], ["110vh", "0vh"], { ease });
+  const rotate = useTransform(progress, [start, start + dur], [14, (i - 1) * 7], { ease });
+  const scale = useTransform(progress, [start, start + dur], [0.9, 1], { ease });
   const c = CARDS[i]!;
   return (
     <motion.article
@@ -86,10 +88,10 @@ export function Expertise() {
   const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
 
   // Phase 1: EXPERTISE reveals letter-by-letter left→right.
-  // Phase 2: it dissolves away slowly, right→left, and is fully gone by ~0.50.
-  // Phase 3: only then do the subtitle words fade in left→right, with the cards rising alongside.
-  // Phase 4: subtitle glides to the top.
-  const subY = useTransform(scrollYProgress, [0.7, 0.82], ["0vh", "-34vh"]);
+  // Phase 2: it dissolves away slowly, right→left, and is fully gone by ~0.40.
+  // Phase 3: only then do the subtitle words fade in left→right, fully opaque by ~0.60.
+  // Phase 4: cards rise — never before the words are clear — while the subtitle glides to the top.
+  const subY = useTransform(scrollYProgress, [0.74, 0.88], ["0vh", "-34vh"]);
 
   return (
     <section id="expertise">
@@ -97,13 +99,13 @@ export function Expertise() {
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
           <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[20vw] text-primary-foreground md:text-[14vw]">
-            <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.14]} fadeOut={[0.24, 0.46]} outDur={0.06} />
+            <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.12]} fadeOut={[0.2, 0.34]} outDur={0.06} />
           </h2>
           <motion.p
             style={{ y: subY }}
             className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
           >
-            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.5, 0.66]} fadeOut={[0.86, 0.94]} />
+            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.42, 0.56]} fadeOut={[0.88, 0.96]} />
           </motion.p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
