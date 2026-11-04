@@ -77,7 +77,7 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
           </motion.p>
-          <div className="relative mt-3 px-6 py-4 md:px-10">
+          <div className="relative mx-auto mt-3 w-fit px-8 py-5 md:px-12">
             {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
               <span key={c} className={`absolute h-8 w-8 rounded-sm border-foreground ${c}`} />
             ))}
@@ -89,15 +89,16 @@ export function Hero({ ready }: { ready: boolean }) {
             >
               Yash Shende
             </motion.p>
-            <h1 className="hero-title mt-2 text-[15vw] text-primary md:text-[11vw]">
-              <Echo text="Software Developer" ready={ready} />
+            <h1 className="hero-title mt-2 whitespace-nowrap text-[18vw] text-primary lg:text-[9.5vw]">
+              <span className="block lg:inline">Software</span>{" "}
+              <span className="block lg:inline">Developer</span>
             </h1>
           </div>
         </div>
 
         <motion.div
           style={{ y: coreLift, scale: coreGrow }}
-          className="absolute bottom-0 left-1/2 z-20 h-[52%] w-[min(1150px,100%)] -translate-x-1/2"
+          className="absolute bottom-0 left-1/2 z-20 h-[38%] lg:h-[52%] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>

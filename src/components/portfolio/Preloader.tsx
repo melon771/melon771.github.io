@@ -80,13 +80,18 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
       {/* Vertical strips slide up one by one, left to right, slow and smooth */}
       {Array.from({ length: COLS }).map((_, c) => (
-        <motion.div
+        // Plain CSS transition (not JS-driven) so the lift always plays,
+        // even if the page is still busy loading when the wipe starts.
+        <div
           key={c}
           className="absolute top-0 h-full border-r-[3px] border-background/25 bg-primary shadow-[inset_-18px_0_28px_-16px_var(--color-background)]"
-          style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
-          initial={{ y: "0%" }}
-          animate={wipe ? { y: "-108%" } : { y: "0%" }}
-          transition={{ duration: 1.6, delay: 0.25 + c * 0.22, ease: [0.65, 0, 0.35, 1] }}
+          style={{
+            left: `${(c * 100) / COLS}%`,
+            width: `${100 / COLS + 0.3}%`,
+            transform: wipe ? "translate3d(0,-108%,0)" : "translate3d(0,0,0)",
+            transition: `transform 1.6s cubic-bezier(0.65,0,0.35,1) ${0.25 + c * 0.22}s`,
+            willChange: "transform",
+          }}
         />
       ))}
       <AnimatePresence>
