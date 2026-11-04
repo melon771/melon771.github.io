@@ -22,7 +22,7 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
           telemetry, the reticle, or the node sphere behind it. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-full mt-[0.05em] h-[0.8em] opacity-[0.78]"
+        className="pointer-events-none absolute inset-x-0 top-full mt-[0.02em] h-[0.7em] opacity-[0.78]"
         style={{ transform: "scaleX(0.68)" }}
       >
         {Array.from({ length: SLICES }).map((_, i) => (
@@ -30,8 +30,8 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
             key={i}
             className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
             style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
-            initial={{ y: `${0.22 + i * 0.12}em`, opacity: 0 }}
-            animate={ready ? { y: `${i * 0.12}em`, opacity: 1 } : {}}
+            initial={{ y: `${0.16 + i * 0.08}em`, opacity: 0 }}
+            animate={ready ? { y: `${i * 0.08}em`, opacity: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
           >
             {text}
@@ -109,7 +109,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="hud mt-2 text-center text-[9px] text-muted-foreground">SCROLL_GYRO</p>
         </motion.div>
 
-        <div className="relative z-10 flex flex-col items-center px-6 pt-20 text-center">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-14 text-center">
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : {}}
@@ -118,7 +118,7 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
           </motion.p>
-          <div className="relative mt-10 px-6 py-4 md:px-10">
+          <div className="relative mt-7 px-6 py-4 md:px-10">
             {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
               <span key={c} className={`absolute h-8 w-8 rounded-sm border-foreground ${c}`} />
             ))}
@@ -138,7 +138,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreY, scale: coreScale }}
-          className="absolute bottom-[-14%] left-1/2 z-0 h-[62%] w-[min(900px,100%)] -translate-x-1/2"
+          className="absolute bottom-[-8%] left-1/2 z-0 h-[54%] w-[min(900px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
