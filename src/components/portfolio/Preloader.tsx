@@ -82,7 +82,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       {Array.from({ length: COLS }).map((_, c) => (
         <motion.div
           key={c}
-          className="absolute top-0 h-full border-r-2 border-background/10 bg-primary"
+          className="absolute top-0 h-full bg-primary shadow-[inset_-16px_0_26px_-18px_var(--color-background)]"
           style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
           initial={{ y: "0%" }}
           animate={wipe ? { y: "-108%" } : { y: "0%" }}
