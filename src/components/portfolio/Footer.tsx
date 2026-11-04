@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { EMAIL, LINKS } from "./data";
 
 export function Footer() {
@@ -9,36 +9,39 @@ export function Footer() {
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
+  // Button leans toward the cursor wherever it is on screen.
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const spring = { stiffness: 120, damping: 12, mass: 0.6 };
+  const bx = useSpring(useTransform(mx, (v) => v * 40), spring);
+  const by = useSpring(useTransform(my, (v) => v * 24), spring);
+  const br = useSpring(useTransform(mx, (v) => v * 6), spring);
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      mx.set(e.clientX / window.innerWidth - 0.5);
+      my.set(e.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, [mx, my]);
+
   return (
     <footer id="contact" className="relative bg-background">
       <div className="checker h-4" />
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
         <p className="display-title text-xl tracking-widest md:text-2xl">Ready to build?</p>
         <div className="relative mt-4">
-          <div className="display-title relative text-[22vw] leading-none text-primary md:text-[16vw]">
-            <span className="block" style={{ clipPath: "inset(0 0 50% 0)" }}>Contact me</span>
-            {Array.from({ length: 6 }).map((_, i) => (
-              <motion.span
-                key={i}
-                aria-hidden
-                className="absolute inset-0 block"
-                style={{ clipPath: `inset(${50 + i * 8.33}% 0 ${50 - (i + 1) * 8.33}% 0)` }}
-                initial={{ x: (i % 2 ? 1 : -1) * 120, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.6 }}
-              >
-                Contact me
-              </motion.span>
-            ))}
-          </div>
-          <button
+          <div className="display-title relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
+          <motion.button
             onClick={copy}
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border-2 border-foreground bg-background py-1.5 pl-6 pr-1.5 text-xl font-semibold transition-transform hover:scale-105 md:text-3xl"
+            style={{ x: bx, y: by, rotate: br }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border-2 border-foreground bg-background py-1.5 pl-6 pr-1.5 text-xl font-semibold md:text-3xl"
           >
             {copied ? "COPIED ✓" : "CONTACT"}
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14">→</span>
-          </button>
+          </motion.button>
         </div>
         <nav className="hud mt-8 flex flex-wrap justify-center gap-4 text-xs">
           {[["HOME", "/"], ["ABOUT", "/about"], ["PROJECTS", "/#projects"], ["CONTACT", "/#contact"]].map(([l, h], i) => (
