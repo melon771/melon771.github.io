@@ -21,10 +21,9 @@ const CARDS = [
 ];
 
 const OTHER = [
-  { n: "01", t: "Algorithms & Competitive Coding", d: "C++, data structures, LeetCode melon771." },
-  { n: "02", t: "Real-Time Anomaly & Risk Engines", d: "50K+ event stream feature engineering." },
-  { n: "03", t: "Synthetic Voice & Conversational AI", d: "Google Journey & Neural2 TTS pipelines." },
-  { n: "04", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
+  { n: "01", t: "Real-Time Anomaly & Risk Engines", d: "50K+ event stream feature engineering." },
+  { n: "02", t: "Synthetic Voice & Conversational AI", d: "Google Journey & Neural2 TTS pipelines." },
+  { n: "03", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
 ];
 
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
