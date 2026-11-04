@@ -30,7 +30,7 @@ export function Footer() {
     <footer id="contact" className="relative bg-background">
       <div className="checker h-4" />
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
-        <p className="display-title text-xl tracking-widest md:text-2xl">Ready to build?</p>
+        <p className="display-title text-xl tracking-widest md:text-2xl">Have something for me?</p>
         <div className="relative mt-10">
           <div className="display-title pointer-events-none relative flex h-[26vw] items-center justify-center whitespace-nowrap text-[19vw] leading-none text-primary">
             <span className="display-tall inline-block">Contact me</span>
