@@ -18,7 +18,7 @@ const OTHER = [
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
   ch: string; i: number; n: number; progress: MotionValue<number>;
   fadeIn: [number, number]; fadeOut: [number, number];
-  inDur?: number; outDur?: number;
+  inDur?: number | undefined; outDur?: number | undefined;
 }) {
   const fi = fadeIn[0] + (fadeIn[1] - fadeIn[0]) * (i / n);
   const fo = fadeOut[0] + (fadeOut[1] - fadeOut[0]) * ((n - 1 - i) / n);
@@ -30,7 +30,7 @@ function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur =
 function SweepWords({ text, progress, fadeIn, fadeOut, className, inDur, outDur }: {
   text: string; progress: MotionValue<number>;
   fadeIn: [number, number]; fadeOut: [number, number]; className?: string;
-  inDur?: number; outDur?: number;
+  inDur?: number | undefined; outDur?: number | undefined;
 }) {
   const words = text.split(" ");
   const total = text.replace(/ /g, "").length || 1;
