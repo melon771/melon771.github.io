@@ -9,10 +9,16 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Toolbox } from "@/components/portfolio/Toolbox";
 import { Footer } from "@/components/portfolio/Footer";
 
-// The hash the document was opened with. A refresh keeps it, so the landing
-// page drops it and starts at the top instead of resuming mid-page.
-const BOOT_HASH =
-  typeof window === "undefined" ? "" : window.location.hash.replace(/^#/, "");
+// The hash the document itself was opened with, read from the navigation entry so
+// a lazily loaded route module can't mistake an in-app jump for a direct landing load.
+const BOOT_HASH = (() => {
+  if (typeof window === "undefined") return "";
+  const entry = performance.getEntriesByType("navigation")[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  const href = entry?.name || window.location.href;
+  return new URL(href, window.location.href).hash.replace(/^#/, "");
+})();
 
 export const Route = createFileRoute("/")({
   head: () => ({
