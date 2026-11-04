@@ -5,40 +5,40 @@ import { TensorCore } from "./TensorCore";
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
-// The echo sits outside the stretched title so it keeps its own thin band and never
-// reaches the node sphere, the side telemetry or the reticle.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
   const SLICES = 3;
   return (
-    <>
+    <span className="relative inline-block">
       <motion.span
-        className="relative inline-block"
+        className="relative block"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={ready ? { opacity: 1, scale: 1 } : {}}
         transition={{ duration: 1.8, delay: 0.3, ease }}
       >
-        <span className="display-tall inline-block">{text}</span>
+        {text}
       </motion.span>
+      {/* Narrowed and kept tight under the title so it never reaches the side
+          telemetry, the reticle, or the node sphere behind it. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[calc(50%+8.2vw)] flex justify-center opacity-[0.78]"
+        className="pointer-events-none absolute inset-x-0 top-full mt-[0.02em] h-[0.7em] opacity-[0.78]"
         style={{ transform: "scaleX(0.68)" }}
       >
         {Array.from({ length: SLICES }).map((_, i) => (
           <motion.span
             key={i}
-            className="absolute block whitespace-nowrap text-foreground"
-            style={{ clipPath: `inset(${18 + i * 5}% 0 ${76 - i * 5}% 0)` }}
-            initial={{ y: `${0.05 + i * 0.035}em`, opacity: 0 }}
-            animate={ready ? { y: `${i * 0.035}em`, opacity: 1 } : {}}
+            className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
+            style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
+            initial={{ y: `${0.16 + i * 0.08}em`, opacity: 0 }}
+            animate={ready ? { y: `${i * 0.08}em`, opacity: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
           >
             {text}
           </motion.span>
         ))}
       </span>
-    </>
+    </span>
   );
 }
 
@@ -130,7 +130,7 @@ export function Hero({ ready }: { ready: boolean }) {
             >
               Yash Shende
             </motion.p>
-            <h1 className="display-title relative mt-2 flex h-[15vw] items-center justify-center whitespace-nowrap text-[10.5vw] text-primary">
+            <h1 className="hero-title mt-2 text-[15vw] text-primary md:text-[11vw]">
               <Echo text="Software Developer" ready={ready} />
             </h1>
           </div>
