@@ -15,8 +15,36 @@ const OTHER = [
   { n: "04", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
 ];
 
+function SweepChar({ ch, i, n, progress, fadeIn, fadeOut }: {
+  ch: string; i: number; n: number; progress: MotionValue<number>;
+  fadeIn: [number, number]; fadeOut: [number, number];
+}) {
+  const fi = fadeIn[0] + (fadeIn[1] - fadeIn[0]) * (i / n);
+  const fo = fadeOut[0] + (fadeOut[1] - fadeOut[0]) * ((n - 1 - i) / n);
+  const opacity = useTransform(progress, [fi, fi + 0.04, fo, fo + 0.04], [0, 1, 1, 0]);
+  const y = useTransform(progress, [fi, fi + 0.04], ["0.15em", "0em"]);
+  return <motion.span style={{ opacity, y }} className="inline-block will-change-transform">{ch === " " ? " " : ch}</motion.span>;
+}
+
+function SweepWords({ text, progress, fadeIn, fadeOut, className }: {
+  text: string; progress: MotionValue<number>;
+  fadeIn: [number, number]; fadeOut: [number, number]; className?: string;
+}) {
+  const words = text.split(" ");
+  return (
+    <span className={className}>
+      {words.map((w, i) => (
+        <span key={i}>
+          <SweepChar ch={w} i={i} n={words.length} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} />
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const start = 0.5 + i * 0.12;
+  const start = 0.34 + i * 0.08;
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
   const y = useTransform(progress, [start, start + 0.28], ["110vh", "0vh"], { ease });
   const rotate = useTransform(progress, [start, start + 0.28], [14, (i - 1) * 7], { ease });
@@ -49,30 +77,24 @@ export function Expertise() {
   const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
   const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
 
-  // Phase 1: word fades in, centered. Phase 2: word fades out, subtitle appears centered.
-  // Phase 3: subtitle glides to the top as the cards fan in.
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], [0, 1, 1, 0]);
-  const titleScale = useTransform(scrollYProgress, [0, 0.14], [0.9, 1]);
-  const titleY = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], ["6vh", "0vh", "0vh", "-6vh"]);
-  const subOpacity = useTransform(scrollYProgress, [0.3, 0.44], [0, 1]);
-  const subY = useTransform(scrollYProgress, [0.3, 0.44, 0.52, 0.64], ["4vh", "0vh", "0vh", "-34vh"]);
+  // Phase 1: EXPERTISE reveals letter-by-letter left→right, then fades out right→left.
+  // Phase 2: the subtitle words fade in left→right while the cards fan in simultaneously.
+  // Phase 3: subtitle glides to the top.
+  const subY = useTransform(scrollYProgress, [0.5, 0.62], ["0vh", "-34vh"]);
 
   return (
     <section id="expertise">
       <div ref={wave1} className="relative h-[420vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
-          <motion.h2
-            style={{ opacity: titleOpacity, scale: titleScale, y: titleY }}
-            className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[20vw] text-primary-foreground will-change-transform md:text-[14vw]"
-          >
-            Exper<span className="opacity-40">tise</span>
-          </motion.h2>
+          <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[20vw] text-primary-foreground md:text-[14vw]">
+            <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.14]} fadeOut={[0.26, 0.36]} />
+          </h2>
           <motion.p
-            style={{ opacity: subOpacity, y: subY }}
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
+            style={{ y: subY }}
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
           >
-            A blend of system design, algorithmic thinking, and applied AI.
+            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.3, 0.46]} fadeOut={[0.72, 0.8]} />
           </motion.p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
