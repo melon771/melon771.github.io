@@ -85,7 +85,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           className="absolute left-0 w-full bg-primary"
           style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%` }}
           initial={{ y: "0%" }}
-          animate={wipe ? { y: "-105%" } : { y: "0%" }}
+          animate={wipe ? { y: `-${(r + 1) * 105}%` } : { y: "0%" }}
           transition={{ duration: 0.9, delay: r * 0.09, ease: [0.76, 0, 0.24, 1] }}
         />
       ))}
