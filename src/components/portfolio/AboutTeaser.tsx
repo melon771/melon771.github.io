@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { CircuitCard } from "./Art";
-import neonY from "@/assets/neon-y-mark.png.asset.json";
+import yMonogram from "@/assets/y-monogram.png.asset.json";
 
 export function AboutTeaser() {
   const ref = useRef<HTMLElement>(null);
