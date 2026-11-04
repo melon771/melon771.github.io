@@ -1,67 +1,106 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { PROJECTS } from "./data";
+
+const THEMES = [
+  { card: "bg-card text-foreground", sub: "text-muted-foreground", tag: "border-border" },
+  { card: "bg-forest text-foreground", sub: "text-foreground/70", tag: "border-foreground/30" },
+  { card: "bg-lime text-ink", sub: "text-ink/70", tag: "border-ink/30" },
+  { card: "bg-primary text-ink", sub: "text-ink/70", tag: "border-ink/30" },
+  { card: "bg-secondary text-ink", sub: "text-ink/75", tag: "border-ink/30" },
+  { card: "bg-muted text-foreground", sub: "text-muted-foreground", tag: "border-border" },
+];
 
 function Mockup({ i }: { i: number }) {
   return (
-    <div className="w-full rotate-[-4deg] rounded-2xl border border-border bg-background p-4 shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105">
-      <div className="mb-3 flex gap-1.5">
-        {[0, 1, 2].map((d) => <span key={d} className="h-2.5 w-2.5 rounded-full bg-muted" />)}
+    <div className="h-full rounded-2xl bg-ink/80 p-4">
+      <div className="h-full rotate-[-3deg] rounded-xl border border-border bg-background p-4 shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03]">
+        <div className="mb-3 flex items-center gap-1.5">
+          {[0, 1, 2].map((d) => <span key={d} className="h-2.5 w-2.5 rounded-full bg-muted" />)}
+          <span className="hud ml-auto text-[9px] text-primary">LIVE ●</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {["EVENTS/S", "P99 MS", "ACCURACY"].map((k, j) => (
+            <div key={k} className="rounded-lg bg-muted p-2">
+              <p className="hud text-[8px] text-muted-foreground">{k}</p>
+              <p className="display-title text-2xl text-primary">{[`${50 + i * 7}K`, (0.4 + i / 10).toFixed(1), `${95 - i}%`][j]}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex h-28 items-end gap-1">
+          {Array.from({ length: 28 }).map((_, k) => (
+            <span key={k} className={`flex-1 rounded-sm ${k % 6 === i % 6 ? "bg-accent" : "bg-primary/70"}`} style={{ height: `${20 + ((k * 37 + i * 13) % 75)}%` }} />
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        {["EVENTS", "LATENCY", "SCORE"].map((k, j) => (
-          <div key={k} className="rounded-lg bg-muted p-2">
-            <p className="hud text-[8px] text-muted-foreground">{k}</p>
-            <p className="display-title text-xl text-primary">{[50 + i * 7, 0.4 + i / 10, 95 - i][j]}</p>
-          </div>
+    </div>
+  );
+}
+
+function Marquee() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-40%"]);
+  const tape = useTransform(scrollYProgress, [0, 1], ["-20%", "10%"]);
+  return (
+    <div ref={ref} className="relative overflow-hidden py-16">
+      <motion.div style={{ x: tape }} className="caution absolute left-0 top-6 h-8 w-[140%] -rotate-3" />
+      <motion.div style={{ x }} className="display-title flex whitespace-nowrap text-[22vw] md:text-[15vw]">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <span key={i} className="flex items-center gap-[4vw] pr-[4vw]">
+            Projects <span className="text-primary">✦</span> Experience <span className="text-primary">✦</span>
+          </span>
         ))}
-      </div>
-      <div className="mt-3 flex h-24 items-end gap-1">
-        {Array.from({ length: 24 }).map((_, k) => (
-          <span key={k} className={`flex-1 rounded-sm ${k % 5 === i % 5 ? "bg-accent" : "bg-primary/70"}`} style={{ height: `${25 + ((k * 37 + i * 13) % 70)}%` }} />
-        ))}
-      </div>
+      </motion.div>
+      <motion.div style={{ x: useTransform(tape, (v) => v.replace("-", "")) }} className="caution absolute bottom-6 left-[-20%] h-8 w-[140%] rotate-2" />
     </div>
   );
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="bg-background px-3 pb-24 pt-28 md:px-8">
-      <h2 className="display-title px-4 text-[14vw] md:text-[10vw]">
-        Projects <span className="text-primary">&</span> Experience
-      </h2>
-      <div className="mt-12">
-        {PROJECTS.map((p, i) => (
-          <div key={p.title} className="sticky" style={{ top: `${80 + i * 14}px` }}>
-            <motion.article
-              initial={{ y: 80, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7 }}
-              className={`group mb-10 grid min-h-[78vh] items-center gap-8 rounded-[36px] border-[1.5px] p-8 md:grid-cols-[1fr_1.1fr_1fr] md:p-12 ${
-                i % 2 ? "border-primary bg-card" : "border-border bg-muted"
-              }`}
-            >
-              <div>
-                <p className="display-title text-[7rem] leading-none text-primary md:text-[10rem]">({String(i + 1).padStart(2, "0")})</p>
-                <p className="hud mt-4 text-xs text-muted-foreground">{p.date}</p>
-              </div>
-              <Mockup i={i} />
-              <div>
-                <h3 className="display-title text-4xl md:text-5xl">{p.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span key={t} className="hud rounded-full border border-border px-3 py-1 text-[10px]">{t}</span>
-                  ))}
-                </div>
-                <a href={p.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">
-                  VIEW ↗
+    <section id="projects" className="bg-background pb-24 pt-16">
+      <Marquee />
+      <div className="mt-8 px-3 md:px-8">
+        {PROJECTS.map((p, i) => {
+          const t = THEMES[i % THEMES.length]!;
+          return (
+            <div key={p.title} className="sticky" style={{ top: `${80 + i * 14}px` }}>
+              <motion.article
+                initial={{ y: 80, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7 }}
+                className={`group relative mb-10 grid min-h-[78vh] gap-8 rounded-[36px] p-8 shadow-2xl md:grid-cols-[1fr_1.2fr] md:p-12 ${t.card}`}
+              >
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute right-6 top-6 flex items-center gap-1 rounded-full border border-current bg-background py-1 pl-4 pr-1 text-sm font-semibold text-foreground"
+                >
+                  VIEW <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">↗</span>
                 </a>
-              </div>
-            </motion.article>
-          </div>
-        ))}
+                <div className="flex flex-col">
+                  <div className="flex items-start gap-3">
+                    <h3 className="display-title max-w-md text-5xl md:text-7xl">{p.title.split(" — ")[0]}</h3>
+                    <span className="display-title text-3xl">({String(i + 1).padStart(2, "0")})</span>
+                  </div>
+                  <p className="hud mt-4 text-xs font-semibold">{p.title.split(" — ")[1]}</p>
+                  <p className={`mt-8 max-w-md text-sm leading-relaxed ${t.sub}`}>{p.summary}</p>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-8">
+                    {[...p.tags, p.date].map((tg) => (
+                      <span key={tg} className={`hud rounded-full border px-3 py-1 text-[10px] ${t.tag}`}>{tg}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="min-h-[320px] md:mt-12">
+                  <Mockup i={i} />
+                </div>
+              </motion.article>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

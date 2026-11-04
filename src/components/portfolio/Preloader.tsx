@@ -21,16 +21,17 @@ function Brackets({ side }: { side: "l" | "r" }) {
   return (
     <div className={`flex gap-2 ${side === "l" ? "flex-row-reverse" : ""}`}>
       {[0, 1, 2, 3].map((i) => (
-        <span
+        <svg
           key={i}
-          className="display-title text-5xl text-primary-foreground"
+          viewBox="0 0 20 40"
+          className="h-14 w-7 fill-primary-foreground"
           style={{
             ["--dx" as string]: side === "l" ? "-24px" : "24px",
             animation: `ripple 1.4s ${i * 0.15}s ease-out infinite`,
           }}
         >
-          {side === "l" ? "‹" : "›"}
-        </span>
+          <polygon points={side === "l" ? "20,0 0,20 20,40" : "0,0 20,20 0,40"} />
+        </svg>
       ))}
     </div>
   );
