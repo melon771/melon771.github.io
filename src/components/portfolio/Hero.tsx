@@ -7,7 +7,7 @@ const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
-  const SLICES = 4;
+  const SLICES = 3;
   return (
     <span className="relative inline-block">
       <motion.span
@@ -18,14 +18,20 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
       >
         {text}
       </motion.span>
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-full mt-[0.06em] h-[1.1em]">
+      {/* Narrowed and kept tight under the title so it never reaches the side
+          telemetry, the reticle, or the node sphere behind it. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-full mt-[0.05em] h-[0.8em] opacity-[0.78]"
+        style={{ transform: "scaleX(0.68)" }}
+      >
         {Array.from({ length: SLICES }).map((_, i) => (
           <motion.span
             key={i}
             className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
-            style={{ clipPath: `inset(${62 + i * 9.5}% 0 ${28.5 - i * 9.5}% 0)` }}
-            initial={{ y: `${0.3 + i * 0.17}em`, opacity: 0 }}
-            animate={ready ? { y: `${i * 0.17}em`, opacity: 1 } : {}}
+            style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
+            initial={{ y: `${0.22 + i * 0.12}em`, opacity: 0 }}
+            animate={ready ? { y: `${i * 0.12}em`, opacity: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
           >
             {text}
@@ -132,7 +138,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreY, scale: coreScale }}
-          className="absolute bottom-[-18%] left-1/2 z-0 h-[70%] w-[min(900px,100%)] -translate-x-1/2"
+          className="absolute bottom-[-14%] left-1/2 z-0 h-[62%] w-[min(900px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
