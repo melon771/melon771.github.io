@@ -84,17 +84,14 @@ export function Expertise() {
       <div ref={wave1} className="relative h-[420vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
-          <motion.h2
-            style={{ opacity: titleOpacity, scale: titleScale, y: titleY }}
-            className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[20vw] text-primary-foreground will-change-transform md:text-[14vw]"
-          >
-            Exper<span className="opacity-40">tise</span>
-          </motion.h2>
+          <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[20vw] text-primary-foreground md:text-[14vw]">
+            <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.14]} fadeOut={[0.26, 0.36]} />
+          </h2>
           <motion.p
-            style={{ opacity: subOpacity, y: subY }}
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
+            style={{ y: subY }}
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
           >
-            A blend of system design, algorithmic thinking, and applied AI.
+            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.3, 0.46]} fadeOut={[0.72, 0.8]} />
           </motion.p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
