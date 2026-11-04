@@ -37,7 +37,7 @@ function Brackets({ side }: { side: "l" | "r" }) {
   );
 }
 
-const ROWS = 7;
+const COLS = 9;
 
 export function Preloader({ onDone }: { onDone: () => void }) {
   const [pct, setPct] = useState(0);
@@ -78,17 +78,22 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* Roll-up: horizontal strips slide up and off the top, top strip first, like a segmented blind */}
-      {Array.from({ length: ROWS }).map((_, r) => (
-        <motion.div
-          key={r}
-          className="absolute left-0 w-full bg-primary"
-          style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%` }}
-          initial={{ y: "0%" }}
-          animate={wipe ? { y: `-${(r + 1) * 105}%` } : { y: "0%" }}
-          transition={{ duration: 0.9, delay: r * 0.09, ease: [0.76, 0, 0.24, 1] }}
-        />
-      ))}
+      {/* Vertical strips peel off one by one from the center outward, alternating up/down */}
+      {Array.from({ length: COLS }).map((_, c) => {
+        const center = (COLS - 1) / 2;
+        const dist = Math.abs(c - center);
+        const dir = c % 2 === 0 ? -1 : 1;
+        return (
+          <motion.div
+            key={c}
+            className="absolute top-0 h-full bg-primary"
+            style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
+            initial={{ y: "0%" }}
+            animate={wipe ? { y: `${dir * 108}%` } : { y: "0%" }}
+            transition={{ duration: 0.85, delay: dist * 0.11, ease: [0.76, 0, 0.24, 1] }}
+          />
+        );
+      })}
       <AnimatePresence>
         {!wipe && (
           <motion.div
