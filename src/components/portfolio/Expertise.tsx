@@ -108,8 +108,10 @@ export function Expertise() {
       <div ref={wave1} className="relative h-[420vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
-          <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[20vw] text-primary-foreground md:text-[14vw]">
-            <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.12]} fadeOut={[0.2, 0.34]} outDur={0.06} />
+          <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[24vw] text-primary-foreground md:text-[17vw]">
+            <span className="display-tall inline-block">
+              <SweepWords text="EXPERTISE" progress={scrollYProgress} fadeIn={[0, 0.12]} fadeOut={[0.2, 0.34]} outDur={0.06} />
+            </span>
           </h2>
           <motion.p
             style={{ y: subY }}
