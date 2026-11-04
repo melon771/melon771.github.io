@@ -174,7 +174,7 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 
 /* If scripts never start, hide the loader anyway after a few seconds */
 @keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
-.preloader-failsafe { animation: preloader-out 0.5s 9s forwards; }
+.preloader-failsafe { animation: preloader-out 0.5s 14s forwards; }
 
 @utility checker {
   background-image: conic-gradient(var(--foreground) 25%, var(--ink) 0 50%, var(--foreground) 0 75%, var(--ink) 0);
