@@ -37,7 +37,6 @@ function Brackets({ side }: { side: "l" | "r" }) {
   );
 }
 
-const COLS = 10;
 const ROWS = 7;
 
 export function Preloader({ onDone }: { onDone: () => void }) {
@@ -79,27 +78,17 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* Diagonal staircase: grid of blocks peel away from the top-left corner */}
-      {Array.from({ length: ROWS * COLS }).map((_, n) => {
-        const r = Math.floor(n / COLS);
-        const c = n % COLS;
-        return (
-          <motion.div
-            key={n}
-            className="absolute bg-primary"
-            style={{
-              left: `${(c * 100) / COLS}%`,
-              top: `${(r * 100) / ROWS}%`,
-              width: `${100 / COLS + 0.2}%`,
-              height: `${100 / ROWS + 0.2}%`,
-              transformOrigin: "top left",
-            }}
-            initial={{ scale: 1 }}
-            animate={wipe ? { scale: 0 } : { scale: 1 }}
-            transition={{ duration: 0.45, delay: (c + r) * 0.07, ease: [0.65, 0, 0.35, 1] }}
-          />
-        );
-      })}
+      {/* Diagonal staircase: each row's edge sweeps right, top rows first, forming clean steps */}
+      {Array.from({ length: ROWS }).map((_, r) => (
+        <motion.div
+          key={r}
+          className="absolute left-0 w-full bg-primary"
+          style={{ top: `${(r * 100) / ROWS}%`, height: `${100 / ROWS + 0.3}%`, transformOrigin: "right" }}
+          initial={{ scaleX: 1 }}
+          animate={wipe ? { scaleX: 0 } : { scaleX: 1 }}
+          transition={{ duration: 1.1, delay: r * 0.11, ease: [0.45, 0, 0.25, 1] }}
+        />
+      ))}
       <AnimatePresence>
         {!wipe && (
           <motion.div
