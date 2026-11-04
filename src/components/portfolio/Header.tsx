@@ -1,0 +1,52 @@
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-10">
+      <div className="flex items-center gap-4">
+        <button onClick={() => setOpen((o) => !o)} className="group flex items-center gap-2 text-sm font-medium">
+          Menu
+          <span className={`text-2xl text-primary transition-transform duration-500 ${open ? "rotate-45" : "group-hover:rotate-90"}`}>+</span>
+        </button>
+        <span className="hud hidden items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[11px] backdrop-blur md:flex">
+          <span className="h-2 w-2 rounded-full bg-primary" /> SDE INTERN @ INMOBI <span className="text-primary">• IIT BOMBAY</span>
+        </span>
+      </div>
+      <Link to="/" aria-label="Home" className="absolute left-1/2 -translate-x-1/2">
+        <svg viewBox="0 0 40 40" className="h-9 w-9 animate-spin-slow text-primary">
+          <polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="currentColor" strokeWidth="2" />
+          <line x1="20" y1="2" x2="20" y2="38" stroke="currentColor" strokeWidth="1.5" />
+          <polygon points="20,2 28,20 20,38 12,20" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </Link>
+      <a href="#contact" className="flex items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur">
+        CONTACT
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
+      </a>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="absolute left-5 top-16 flex flex-col gap-1 rounded-3xl border border-primary bg-background p-5 md:left-10"
+          >
+            {[
+              ["About", "/about"],
+              ["Expertise", "/#expertise"],
+              ["Projects", "/#projects"],
+              ["Contact", "/#contact"],
+            ].map(([l, h]) => (
+              <a key={l} href={h} onClick={() => setOpen(false)} className="display-title text-4xl transition-colors hover:text-primary">
+                {l}
+              </a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

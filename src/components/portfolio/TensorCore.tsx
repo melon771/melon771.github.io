@@ -28,9 +28,9 @@ export function TensorCore() {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const css = getComputedStyle(document.documentElement);
-    const gold = css.getPropertyValue("--primary").trim() || "#FFD600";
-    const white = css.getPropertyValue("--foreground").trim() || "#fff";
+    // canvas needs plain colour strings (matches --primary / --foreground)
+    const gold = "#FFD600";
+    const white = "#FFFFFF";
     const { v, edges } = icosahedron();
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     let raf = 0;
@@ -68,8 +68,8 @@ export function TensorCore() {
       };
       // glow
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
-      g.addColorStop(0, `color-mix(in oklab, ${gold} 35%, transparent)`);
-      g.addColorStop(1, "transparent");
+      g.addColorStop(0, "rgba(255,214,0,0.28)");
+      g.addColorStop(1, "rgba(255,214,0,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
