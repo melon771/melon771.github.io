@@ -5,31 +5,31 @@ import { TensorCore } from "./TensorCore";
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
+// The echo sits outside the stretched title so it keeps its own thin band and never
+// reaches the node sphere, the side telemetry or the reticle.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
   const SLICES = 3;
   return (
-    <span className="relative inline-block">
+    <>
       <motion.span
-        className="relative block"
+        className="relative inline-block"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={ready ? { opacity: 1, scale: 1 } : {}}
         transition={{ duration: 1.8, delay: 0.3, ease }}
       >
-        {text}
+        <span className="display-tall inline-block">{text}</span>
       </motion.span>
-      {/* Narrowed and kept tight under the title so it never reaches the side
-          telemetry, the reticle, or the node sphere behind it. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-full mt-[0.01em] h-[0.3em] opacity-[0.78]"
+        className="pointer-events-none absolute inset-x-0 top-[calc(50%+8.2vw)] flex justify-center opacity-[0.78]"
         style={{ transform: "scaleX(0.68)" }}
       >
         {Array.from({ length: SLICES }).map((_, i) => (
           <motion.span
             key={i}
-            className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
-            style={{ clipPath: `inset(${44 + i * 5}% 0 ${50 - i * 5}% 0)` }}
+            className="absolute block whitespace-nowrap text-foreground"
+            style={{ clipPath: `inset(${18 + i * 5}% 0 ${76 - i * 5}% 0)` }}
             initial={{ y: `${0.05 + i * 0.035}em`, opacity: 0 }}
             animate={ready ? { y: `${i * 0.035}em`, opacity: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
@@ -38,7 +38,7 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
           </motion.span>
         ))}
       </span>
-    </span>
+    </>
   );
 }
 
@@ -109,7 +109,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="hud mt-2 text-center text-[9px] text-muted-foreground">SCROLL_GYRO</p>
         </motion.div>
 
-        <div className="relative z-10 flex flex-col items-center px-6 pt-8 text-center">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-2 text-center">
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : {}}
@@ -118,7 +118,7 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
           </motion.p>
-          <div className="relative mt-5 px-6 py-4 md:px-10">
+          <div className="relative mt-3 px-6 py-4 md:px-10">
             {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
               <span key={c} className={`absolute h-8 w-8 rounded-sm border-foreground ${c}`} />
             ))}
@@ -130,17 +130,15 @@ export function Hero({ ready }: { ready: boolean }) {
             >
               Yash Shende
             </motion.p>
-            <h1 className="display-title mt-2 flex h-[18.5vw] items-center justify-center whitespace-nowrap text-[13vw] text-primary">
-              <span className="display-tall inline-block">
-                <Echo text="Software Developer" ready={ready} />
-              </span>
+            <h1 className="display-title relative mt-2 flex h-[17vw] items-center justify-center whitespace-nowrap text-[12vw] text-primary">
+              <Echo text="Software Developer" ready={ready} />
             </h1>
           </div>
         </div>
 
         <motion.div
           style={{ y: coreY, scale: coreScale }}
-          className="absolute bottom-[1%] left-1/2 z-0 h-[36%] w-[min(900px,100%)] -translate-x-1/2"
+          className="absolute bottom-[2%] left-1/2 z-0 h-[30%] w-[min(900px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>
