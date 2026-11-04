@@ -33,12 +33,18 @@ function SweepWords({ text, progress, fadeIn, fadeOut, className, inDur, outDur 
   inDur?: number; outDur?: number;
 }) {
   const words = text.split(" ");
+  const total = text.replace(/ /g, "").length || 1;
+  let k = 0;
   return (
     <span className={className}>
-      {words.map((w, i) => (
-        <span key={i}>
-          <SweepChar ch={w} i={i} n={words.length} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} inDur={inDur} outDur={outDur} />
-          {i < words.length - 1 ? " " : null}
+      {words.map((w, wi) => (
+        <span key={wi}>
+          <span className="inline-block whitespace-nowrap">
+            {w.split("").map((c, ci) => (
+              <SweepChar key={ci} ch={c} i={k++} n={total} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} inDur={inDur} outDur={outDur} />
+            ))}
+          </span>
+          {wi < words.length - 1 ? " " : null}
         </span>
       ))}
     </span>
