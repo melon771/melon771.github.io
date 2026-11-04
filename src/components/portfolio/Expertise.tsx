@@ -51,14 +51,23 @@ function SweepWords({ text, progress, fadeIn, fadeOut, className, inDur, outDur 
   );
 }
 
+// Card motion, shared by FanCard and the subtitle's exit timing.
+const CARD_START = 0.66;   // cards rise only once every subtitle letter is opaque
+const CARD_STEP = 0.05;
+const CARD_DUR = 0.26;
+const CARD_TRAVEL = 110;   // vh the cards rise from
+const CARD_HALF = 30;      // vh: half a card's height
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+// progress at which the first card's top edge reaches the centred subtitle line
+const CROSS = CARD_START + CARD_DUR * (1 - Math.cbrt(CARD_HALF / CARD_TRAVEL));
+// the words lift and dissolve just before that happens
+const SUB_OUT: [number, number] = [CROSS - 0.1, CROSS - 0.05];
+
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  // Cards only start rising once every subtitle letter is fully opaque (~0.60).
-  const start = 0.6 + i * 0.05;
-  const dur = 0.26;
-  const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-  const y = useTransform(progress, [start, start + dur], ["110vh", "0vh"], { ease });
-  const rotate = useTransform(progress, [start, start + dur], [14, (i - 1) * 7], { ease });
-  const scale = useTransform(progress, [start, start + dur], [0.9, 1], { ease });
+  const start = CARD_START + i * CARD_STEP;
+  const y = useTransform(progress, [start, start + CARD_DUR], ["110vh", "0vh"], { ease: easeOut });
+  const rotate = useTransform(progress, [start, start + CARD_DUR], [14, (i - 1) * 7], { ease: easeOut });
+  const scale = useTransform(progress, [start, start + CARD_DUR], [0.9, 1], { ease: easeOut });
   const c = CARDS[i]!;
   return (
     <motion.article
@@ -90,8 +99,9 @@ export function Expertise() {
   // Phase 1: EXPERTISE reveals letter-by-letter left→right.
   // Phase 2: it dissolves away slowly, right→left, and is fully gone by ~0.40.
   // Phase 3: only then do the subtitle words fade in left→right, fully opaque by ~0.60.
-  // Phase 4: cards rise — never before the words are clear — while the subtitle glides to the top.
-  const subY = useTransform(scrollYProgress, [0.74, 0.88], ["0vh", "-34vh"]);
+  // Phase 4: as the first card climbs toward them, the words lift and dissolve right→left
+  //          so no card ever crosses live text, then the cards settle into the clear space.
+  const subY = useTransform(scrollYProgress, [CROSS - 0.11, CROSS + 0.02], ["0vh", "-30vh"]);
 
   return (
     <section id="expertise">
@@ -105,7 +115,7 @@ export function Expertise() {
             style={{ y: subY }}
             className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-lg font-medium text-primary-foreground will-change-transform md:text-2xl"
           >
-            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.42, 0.56]} fadeOut={[0.88, 0.96]} />
+            <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.42, 0.56]} fadeOut={SUB_OUT} outDur={0.03} />
           </motion.p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
