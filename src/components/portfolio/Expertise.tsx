@@ -3,8 +3,8 @@ import { useRef } from "react";
 import { DagArt, MeshArt, ServerArt } from "./Art";
 
 function TreeArt() {
-  const nodes = [[50,14],[28,42],[72,42],[16,72],[40,72],[60,72],[84,72]];
-  const edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+  const nodes: [number, number][] = [[50,14],[28,42],[72,42],[16,72],[40,72],[60,72],[84,72]];
+  const edges: [number, number][] = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
   return (
     <svg viewBox="0 0 100 90" className="h-full w-full">
       {edges.map(([a,b],i)=><line key={i} x1={nodes[a]![0]} y1={nodes[a]![1]} x2={nodes[b]![0]} y2={nodes[b]![1]} stroke="var(--color-primary)" strokeWidth="1.5" />)}
