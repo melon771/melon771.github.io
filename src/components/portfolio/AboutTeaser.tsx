@@ -40,15 +40,15 @@ export function AboutTeaser() {
         </motion.h2>
         <div className="mx-auto mt-10 grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <div className="relative mx-auto aspect-square w-full max-w-sm">
-            {[100, 80, 60].map((s, i) => (
+            {[80, 60].map((s, i) => (
               <div
                 key={s}
-                className={`absolute rounded-full border ${i % 2 ? "border-foreground/40" : "border-primary"} ${i === 0 ? "animate-spin-slow border-dashed" : ""}`}
+                className={`absolute rounded-full border ${i % 2 ? "border-foreground/40" : "border-primary"}`}
                 style={{ inset: `${(100 - s) / 2}%` }}
               />
             ))}
             <div
-              className="absolute inset-[6%] rounded-full border border-foreground/10"
+              className="absolute inset-0 rounded-full border border-foreground/10"
               style={{
                 background:
                   "radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--foreground) 9%, var(--background)), var(--background) 72%)",
