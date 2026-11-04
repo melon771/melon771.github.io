@@ -66,7 +66,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         setWipe(true);
         onDone();
       }, 350);
-      const b = setTimeout(() => setGone(true), 2000);
+      const b = setTimeout(() => setGone(true), 2900);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
@@ -78,22 +78,17 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className="preloader-failsafe pointer-events-none fixed inset-0 z-[100]">
-      {/* Vertical strips peel off one by one from the center outward, alternating up/down */}
-      {Array.from({ length: COLS }).map((_, c) => {
-        const center = (COLS - 1) / 2;
-        const dist = Math.abs(c - center);
-        const dir = c % 2 === 0 ? -1 : 1;
-        return (
-          <motion.div
-            key={c}
-            className="absolute top-0 h-full bg-primary"
-            style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
-            initial={{ y: "0%" }}
-            animate={wipe ? { y: `${dir * 108}%` } : { y: "0%" }}
-            transition={{ duration: 0.85, delay: dist * 0.11, ease: [0.76, 0, 0.24, 1] }}
-          />
-        );
-      })}
+      {/* Vertical strips slide up one by one, left to right, slow and smooth */}
+      {Array.from({ length: COLS }).map((_, c) => (
+        <motion.div
+          key={c}
+          className="absolute top-0 h-full bg-primary"
+          style={{ left: `${(c * 100) / COLS}%`, width: `${100 / COLS + 0.3}%` }}
+          initial={{ y: "0%" }}
+          animate={wipe ? { y: "-108%" } : { y: "0%" }}
+          transition={{ duration: 1.25, delay: c * 0.14, ease: [0.65, 0, 0.35, 1] }}
+        />
+      ))}
       <AnimatePresence>
         {!wipe && (
           <motion.div

@@ -4,24 +4,12 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
-// Main title with white "echo" copies stacked beneath that collapse into it.
+// Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
+  const SLICES = 4;
   return (
     <span className="relative inline-block">
-      {[5, 4, 3, 2, 1].map((k) => (
-        <motion.span
-          key={k}
-          aria-hidden
-          className="absolute inset-0 block text-foreground"
-          style={{ clipPath: "inset(55% 0 0 0)" }}
-          initial={{ y: `${k * 14}%`, opacity: 0 }}
-          animate={ready ? { y: ["" + k * 14 + "%", "0%"], opacity: [1, 1, 0] } : {}}
-          transition={{ duration: 1.8, delay: 0.4 + (5 - k) * 0.08, ease, times: [0, 0.75, 1] }}
-        >
-          {text}
-        </motion.span>
-      ))}
       <motion.span
         className="relative block"
         initial={{ opacity: 0, scale: 0.92 }}
@@ -30,6 +18,20 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
       >
         {text}
       </motion.span>
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-full mt-[0.06em] h-[1.1em]">
+        {Array.from({ length: SLICES }).map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
+            style={{ clipPath: `inset(${62 + i * 9.5}% 0 ${28.5 - i * 9.5}% 0)` }}
+            initial={{ y: `${0.3 + i * 0.17}em`, opacity: 0 }}
+            animate={ready ? { y: `${i * 0.17}em`, opacity: 1 } : {}}
+            transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
+          >
+            {text}
+          </motion.span>
+        ))}
+      </span>
     </span>
   );
 }
