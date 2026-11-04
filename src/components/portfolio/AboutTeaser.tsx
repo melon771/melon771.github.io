@@ -54,8 +54,11 @@ export function AboutTeaser() {
             <img
               src={neonY.url}
               alt="Yash Shende neon monogram"
-              className="animate-glitch absolute inset-[18%] object-contain"
-              style={{ filter: "drop-shadow(0 0 28px rgba(45,226,255,0.45))" }}
+              className="animate-glitch absolute object-contain"
+              style={{
+                inset: "21% 24% 27% 24%",
+                filter: "drop-shadow(0 0 28px rgba(45,226,255,0.45))",
+              }}
             />
           </div>
           <div>
