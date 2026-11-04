@@ -48,9 +48,6 @@ export function Hero({ ready }: { ready: boolean }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const rulerX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
   const dotX = useTransform(scrollYProgress, [0, 1], ["63%", "20%"]);
-  const vel = useVelocity(scrollY);
-  const spin = useSpring(useTransform(scrollY, (v) => v * 0.4), { stiffness: 80, damping: 20 });
-  const reticleScale = useSpring(useTransform(vel, [-3000, 0, 3000], [1.25, 1, 1.25]), { stiffness: 100, damping: 20 });
   const coreY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const coreScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
 
