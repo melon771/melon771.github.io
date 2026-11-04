@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { EMAIL, LINKS } from "./data";
 
 export function Footer() {
@@ -44,12 +45,18 @@ export function Footer() {
           </motion.button>
         </div>
         <nav className="hud mt-8 flex flex-wrap justify-center gap-4 text-xs">
-          {[["HOME", "/"], ["ABOUT", "/about"], ["PROJECTS", "/#projects"], ["CONTACT", "/#contact"]].map(([l, h], i) => (
-            <a key={l} href={h} className="flex items-center gap-4 hover:text-primary">
-              {i > 0 && <span className="text-primary">✦</span>}
-              {l}
-            </a>
-          ))}
+          <Link to="/" hash="" className="flex items-center gap-4 hover:text-primary">
+            HOME
+          </Link>
+          <Link to="/about" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> ABOUT
+          </Link>
+          <Link to="/" hash="projects" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> PROJECTS
+          </Link>
+          <Link to="/" hash="contact" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> CONTACT
+          </Link>
         </nav>
       </div>
       <div className="grid border-y border-border md:grid-cols-[1fr_1.4fr]">
