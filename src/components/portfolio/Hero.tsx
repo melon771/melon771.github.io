@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
