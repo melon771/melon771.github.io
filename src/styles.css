@@ -145,6 +145,8 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 @utility display-tall {
   transform: scaleX(var(--display-sx)) scaleY(var(--display-sy));
   transform-origin: center center;
+  /* keep the layout box the same height as the stretched ink so nothing overlaps */
+  line-height: calc(var(--display-sy) * 0.72);
 }
 @utility hud { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 
