@@ -31,8 +31,8 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
             className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
             style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
             initial={{ y: `${0.16 + i * 0.08}em`, opacity: 0 }}
-            animate={ready ? { y: `${i * 0.08}em`, opacity: 1 } : {}}
-            transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
+            animate={ready ? { y: [`${0.16 + i * 0.08}em`, `${i * 0.08}em`, `${i * 0.08}em`, `${-0.1}em`], opacity: [0, 1, 1, 0] } : {}}
+            transition={{ duration: 4.6, delay: 0.5 + i * 0.12, times: [0, 0.26, 0.72, 1], ease: "easeInOut" }}
           >
             {text}
           </motion.span>
