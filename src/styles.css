@@ -141,6 +141,11 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 }
 @utility hud { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 
+@utility squeezed {
+  transform: scaleY(1.35);
+  transform-origin: bottom left;
+}
+
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes eq { 0%,100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 @keyframes ripple { 0% { opacity: 0; transform: translateX(0) scale(.8);} 40% {opacity:1;} 100% { opacity: 0; transform: translateX(var(--dx)) scale(1.1);} }
