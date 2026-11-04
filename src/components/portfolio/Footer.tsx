@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { EMAIL, LINKS } from "./data";
 
 export function Footer() {
@@ -31,7 +32,7 @@ export function Footer() {
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
         <p className="display-title text-xl tracking-widest md:text-2xl">Ready to build?</p>
         <div className="relative mt-4">
-          <div className="display-title relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
+          <div className="display-title pointer-events-none relative text-[22vw] leading-none text-primary md:text-[16vw]">Contact me</div>
           <motion.button
             onClick={copy}
             style={{ x: bx, y: by, rotate: br }}
@@ -43,13 +44,19 @@ export function Footer() {
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14">→</span>
           </motion.button>
         </div>
-        <nav className="hud mt-8 flex flex-wrap justify-center gap-4 text-xs">
-          {[["HOME", "/"], ["ABOUT", "/about"], ["PROJECTS", "/#projects"], ["CONTACT", "/#contact"]].map(([l, h], i) => (
-            <a key={l} href={h} className="flex items-center gap-4 hover:text-primary">
-              {i > 0 && <span className="text-primary">✦</span>}
-              {l}
-            </a>
-          ))}
+        <nav className="hud relative z-10 mt-8 flex flex-wrap justify-center gap-4 text-xs">
+          <Link to="/" hash="" className="flex items-center gap-4 hover:text-primary">
+            HOME
+          </Link>
+          <Link to="/about" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> ABOUT
+          </Link>
+          <Link to="/" hash="projects" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> PROJECTS
+          </Link>
+          <Link to="/" hash="contact" className="flex items-center gap-4 hover:text-primary">
+            <span className="text-primary">✦</span> CONTACT
+          </Link>
         </nav>
       </div>
       <div className="grid border-y border-border md:grid-cols-[1fr_1.4fr]">

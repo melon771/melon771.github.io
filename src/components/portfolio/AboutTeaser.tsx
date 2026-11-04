@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { CircuitCard } from "./Art";
+import neonY from "@/assets/neon-y-mark.png.asset.json";
 
 export function AboutTeaser() {
   const ref = useRef<HTMLElement>(null);
@@ -46,12 +47,22 @@ export function AboutTeaser() {
                 style={{ inset: `${(100 - s) / 2}%` }}
               />
             ))}
-            <svg viewBox="0 0 100 100" className="animate-glitch absolute inset-[25%]">
-              <polygon points="50,8 72,22 72,46 50,58 28,46 28,22" className="fill-primary" />
-              <polygon points="50,58 88,72 92,100 8,100 12,72" className="fill-foreground" />
-              <rect x="34" y="28" width="32" height="6" className="fill-background" />
-              <text x="50" y="88" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="9" fontWeight="700" className="fill-background">{"{ }"}</text>
-            </svg>
+            <div
+              className="absolute inset-[8%] rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(45,226,255,0.18), transparent 62%)" }}
+            />
+            <img
+              src={neonY.url}
+              alt="Yash Shende neon monogram"
+              className="animate-glitch absolute object-contain"
+              style={{
+                width: "52%",
+                height: "52%",
+                left: "24%",
+                top: "20%",
+                filter: "drop-shadow(0 0 28px rgba(45,226,255,0.45))",
+              }}
+            />
           </div>
           <div>
             <p className="display-title text-4xl leading-tight md:text-5xl">
