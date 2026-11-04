@@ -25,8 +25,8 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
             initial={{ y: `${off}em`, opacity: 1 }}
             animate={ready ? { y: "0em", opacity: 0 } : {}}
             transition={{
-              y: { duration: 1.5, delay: 2.4 + (ECHO_COPIES - 1 - i) * 0.09, ease: [0.65, 0, 0.35, 1] },
-              opacity: { duration: 0.5, delay: 3.4 + (ECHO_COPIES - 1 - i) * 0.09, ease: "easeOut" },
+              y: { duration: 1.5, delay: 3.5 + (ECHO_COPIES - 1 - i) * 0.09, ease: [0.65, 0, 0.35, 1] },
+              opacity: { duration: 0.5, delay: 4.5 + (ECHO_COPIES - 1 - i) * 0.09, ease: "easeOut" },
             }}
           >
             {text}
@@ -48,7 +48,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const land = useMotionValue(0);
   useEffect(() => {
     if (!ready) return;
-    const controls = animate(land, 1, { duration: 1.8, delay: 2.4, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(land, 1, { duration: 1.8, delay: 3.6, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [ready, land]);
 
