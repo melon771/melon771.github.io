@@ -47,9 +47,9 @@ function About() {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="display-title squeezed mt-12 text-[22vw] text-primary md:text-[15vw]"
+          className="display-title mt-12 text-[26vw] text-primary md:text-[19vw]"
         >
-          About
+          <span className="display-tall inline-block">About</span>
         </motion.h1>
         <Block n="01" title="College & Academic Journey">
           <p>Junior at <b className="text-foreground">IIT Bombay</b>, B.Tech in Chemical Engineering with a Minor in Machine Learning & Data Science (CMinDS).</p>
