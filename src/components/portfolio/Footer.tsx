@@ -38,7 +38,7 @@ export function Footer() {
             style={{ x: bx, y: by, rotate: br }}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border-2 border-foreground bg-background py-1.5 pl-6 pr-1.5 text-xl font-semibold md:text-3xl"
+            className="display-title absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border-2 border-foreground bg-background py-1.5 pl-6 pr-1.5 text-xl md:text-3xl"
           >
             {copied ? "COPIED ✓" : "CONTACT"}
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14">→</span>
@@ -63,7 +63,7 @@ export function Footer() {
         <p className="hud p-6 text-xs text-muted-foreground md:p-8">
           Got a hard systems or AI problem? Let's connect and engineer something extraordinary together.
         </p>
-        <button onClick={copy} className="flex items-center gap-3 border-t border-border p-6 text-left text-2xl font-semibold hover:text-primary md:border-l md:border-t-0 md:p-8 md:text-4xl">
+        <button onClick={copy} className="display-title flex items-center gap-3 border-t border-border p-6 text-left text-2xl hover:text-primary md:border-l md:border-t-0 md:p-8 md:text-4xl">
           <span className="text-primary">✦</span> {EMAIL}
         </button>
       </div>
