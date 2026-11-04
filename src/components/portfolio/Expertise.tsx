@@ -16,11 +16,11 @@ const OTHER = [
 ];
 
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const start = i * 0.2;
+  const start = 0.5 + i * 0.12;
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-  const y = useTransform(progress, [start, start + 0.35], ["110vh", "0vh"], { ease });
-  const rotate = useTransform(progress, [start, start + 0.35], [14, (i - 1) * 7], { ease });
-  const scale = useTransform(progress, [start, start + 0.35], [0.9, 1], { ease });
+  const y = useTransform(progress, [start, start + 0.28], ["110vh", "0vh"], { ease });
+  const rotate = useTransform(progress, [start, start + 0.28], [14, (i - 1) * 7], { ease });
+  const scale = useTransform(progress, [start, start + 0.28], [0.9, 1], { ease });
   const c = CARDS[i]!;
   return (
     <motion.article
@@ -49,17 +49,30 @@ export function Expertise() {
   const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
   const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
 
+  // Phase 1: word fades in. Phase 2: word fades out, subtitle appears. Phase 3: cards arrive.
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], [0, 1, 1, 0]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.14], [0.9, 1]);
+  const titleY = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], ["6vh", "0vh", "0vh", "-6vh"]);
+  const subOpacity = useTransform(scrollYProgress, [0.3, 0.44], [0, 1]);
+  const subY = useTransform(scrollYProgress, [0.3, 0.44], ["4vh", "0vh"]);
+
   return (
     <section id="expertise">
-      <div ref={wave1} className="relative h-[300vh] bg-primary">
+      <div ref={wave1} className="relative h-[420vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
-          <h2 className="display-title absolute inset-x-0 top-16 text-center text-[20vw] text-primary-foreground md:text-[14vw]">
+          <motion.h2
+            style={{ opacity: titleOpacity, scale: titleScale, y: titleY }}
+            className="display-title absolute inset-x-0 top-16 text-center text-[20vw] text-primary-foreground will-change-transform md:text-[14vw]"
+          >
             Exper<span className="opacity-40">tise</span>
-          </h2>
-          <p className="absolute inset-x-0 top-[calc(4rem+15vw)] text-center text-sm font-medium text-primary-foreground md:top-[calc(4rem+11vw)]">
+          </motion.h2>
+          <motion.p
+            style={{ opacity: subOpacity, y: subY }}
+            className="absolute inset-x-0 top-[calc(4rem+15vw)] text-center text-sm font-medium text-primary-foreground will-change-transform md:top-[calc(4rem+11vw)]"
+          >
             A blend of system design, algorithmic thinking, and applied AI.
-          </p>
+          </motion.p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
           ))}
