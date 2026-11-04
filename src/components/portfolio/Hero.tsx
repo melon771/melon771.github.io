@@ -131,7 +131,7 @@ export function Hero({ ready }: { ready: boolean }) {
               Yash Shende
             </motion.p>
             <h1 className="display-title mt-2 text-[15vw] text-primary md:text-[11vw]">
-              <Echo text="Software Engineer" ready={ready} />
+              <Echo text="Software Developer" ready={ready} />
             </h1>
           </div>
         </div>

@@ -67,7 +67,7 @@ export function AboutTeaser() {
           </div>
           <div>
             <p className="display-title text-4xl leading-tight md:text-5xl">
-              I'm Yash Shende, a software & AI engineer combining <span className="text-primary">algorithmic precision</span> with scalable system architecture.
+              I'm Yash Shende, a software & AI developer combining <span className="text-primary">algorithmic precision</span> with scalable system architecture.
             </p>
             <Link
               to="/about"
