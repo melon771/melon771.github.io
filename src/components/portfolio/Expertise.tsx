@@ -25,11 +25,14 @@ function FanCard({ i, progress }: { i: number; progress: ReturnType<typeof useSc
       style={{ y, rotate, left: `calc(50% + ${(i - 1) * 26}%)` }}
       className="absolute top-1/2 flex h-[60vh] max-h-[520px] w-[min(340px,80vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl max-md:!left-1/2"
     >
-      <p className="hud text-[10px] text-primary">0{i + 1} // {c.tag}</p>
+      <span className="hud self-start rounded-full border border-border px-3 py-1 text-[10px] text-primary">0{i + 1} // {c.tag}</span>
       <h3 className="display-title mt-3 text-4xl">{c.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{c.copy}</p>
-      <div className="mt-auto h-36 rounded-2xl border border-border p-2">
+      <div className="relative mt-auto h-36 rounded-2xl bg-primary/10 p-2">
         <c.Art />
+        <a href="#projects" className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full border border-foreground bg-background py-0.5 pl-3 pr-0.5 text-xs font-semibold">
+          VIEW <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
+        </a>
       </div>
     </motion.article>
   );
@@ -46,9 +49,13 @@ export function Expertise() {
     <section id="expertise">
       <div ref={wave1} className="relative h-[300vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
+          <div className="checker absolute inset-x-0 top-0 h-4" />
           <h2 className="display-title absolute inset-x-0 top-16 text-center text-[20vw] text-primary-foreground md:text-[14vw]">
-            Expertise
+            Exper<span className="opacity-40">tise</span>
           </h2>
+          <p className="absolute inset-x-0 top-[calc(4rem+15vw)] text-center text-sm font-medium text-primary-foreground md:top-[calc(4rem+11vw)]">
+            A blend of system design, algorithmic thinking, and applied AI.
+          </p>
           {[0, 1, 2].map((i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} />
           ))}
@@ -56,8 +63,9 @@ export function Expertise() {
       </div>
       <div ref={wave2} className="relative h-[250vh] bg-background">
         <div className="radar-grid sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <h3 className="display-title px-8 text-6xl md:px-16 md:text-8xl">
-            Other areas <span className="text-primary">of expertise</span>
+          <p className="hud px-8 text-xs md:px-16"><span className="text-primary">OTHER AREAS</span> ✦ OF EXPERTISE</p>
+          <h3 className="display-title mt-3 px-8 text-6xl md:px-16 md:text-8xl">
+            Beyond the <span className="text-primary">core stack</span>
           </h3>
           <motion.div style={{ x }} className="mt-12 flex gap-6 pl-8">
             {OTHER.map((o) => (
