@@ -52,11 +52,13 @@ function SweepWords({ text, progress, fadeIn, fadeOut, className, inDur, outDur 
 }
 
 function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const start = 0.5 + i * 0.08;
+  // Cards only start rising once every subtitle letter is fully opaque (~0.60).
+  const start = 0.6 + i * 0.05;
+  const dur = 0.26;
   const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-  const y = useTransform(progress, [start, start + 0.28], ["110vh", "0vh"], { ease });
-  const rotate = useTransform(progress, [start, start + 0.28], [14, (i - 1) * 7], { ease });
-  const scale = useTransform(progress, [start, start + 0.28], [0.9, 1], { ease });
+  const y = useTransform(progress, [start, start + dur], ["110vh", "0vh"], { ease });
+  const rotate = useTransform(progress, [start, start + dur], [14, (i - 1) * 7], { ease });
+  const scale = useTransform(progress, [start, start + dur], [0.9, 1], { ease });
   const c = CARDS[i]!;
   return (
     <motion.article
