@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import { PROJECTS } from "./data";
 
 const THEMES = [
@@ -71,23 +72,26 @@ export function Projects() {
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7 }}
-                className={`group relative mb-10 grid min-h-[78vh] gap-8 rounded-[36px] p-8 shadow-2xl md:grid-cols-[1fr_1.2fr] md:p-12 ${t.card}`}
+                className={`group relative mb-10 cursor-pointer transition-transform duration-500 hover:-translate-y-1 grid min-h-[78vh] gap-8 rounded-[36px] p-8 shadow-2xl md:grid-cols-[1fr_1.2fr] md:p-12 ${t.card}`}
               >
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="absolute right-6 top-6 flex items-center gap-1 rounded-full border border-current bg-background py-1 pl-4 pr-1 text-sm font-semibold text-foreground"
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: p.slug }}
+                  className="absolute inset-0 z-10 rounded-[36px]"
+                  aria-label={`Read more about ${p.title}`}
+                />
+                <span
+                  className="pointer-events-none absolute right-6 top-6 z-20 flex items-center gap-1 rounded-full border border-current bg-background py-1 pl-4 pr-1 text-sm font-semibold text-foreground"
                 >
-                  VIEW <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">↗</span>
-                </a>
+                  READ MORE <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-45">↗</span>
+                </span>
                 <div className="flex flex-col">
                   <div className="flex items-start gap-3">
-                    <h3 className="display-title max-w-md text-5xl md:text-7xl">{p.title.split(" — ")[0]}</h3>
+                    <h3 className="display-title max-w-md text-5xl md:text-7xl">{p.title}</h3>
                     <span className="display-title text-3xl">({String(i + 1).padStart(2, "0")})</span>
                   </div>
-                  <p className="hud mt-4 text-xs font-semibold">{p.title.split(" — ")[1]}</p>
-                  <p className={`mt-8 max-w-md text-sm leading-relaxed ${t.sub}`}>{p.summary}</p>
+                  <p className="hud mt-4 text-xs font-semibold">{p.role}</p>
+                  <p className={`mt-8 max-w-md text-sm leading-relaxed ${t.sub}`}>{p.short}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-8">
                     {[...p.tags, p.date].map((tg) => (
                       <span key={tg} className={`hud rounded-full border px-3 py-1 text-[10px] ${t.tag}`}>{tg}</span>

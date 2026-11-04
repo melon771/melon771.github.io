@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { DagArt, MeshArt, ServerArt } from "./Art";
 
@@ -15,15 +15,17 @@ const OTHER = [
   { n: "04", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
 ];
 
-function FanCard({ i, progress }: { i: number; progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
-  const start = i * 0.18;
-  const y = useTransform(progress, [start, start + 0.25], ["120vh", "0vh"]);
-  const rotate = useTransform(progress, [start, start + 0.25], [20, (i - 1) * 7]);
+function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
+  const start = i * 0.2;
+  const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+  const y = useTransform(progress, [start, start + 0.35], ["110vh", "0vh"], { ease });
+  const rotate = useTransform(progress, [start, start + 0.35], [14, (i - 1) * 7], { ease });
+  const scale = useTransform(progress, [start, start + 0.35], [0.9, 1], { ease });
   const c = CARDS[i]!;
   return (
     <motion.article
-      style={{ y, rotate, left: `calc(50% + ${(i - 1) * 26}%)` }}
-      className="absolute top-1/2 flex h-[60vh] max-h-[520px] w-[min(340px,80vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl max-md:!left-1/2"
+      style={{ y, rotate, scale, left: `calc(50% + ${(i - 1) * 26}%)` }}
+      className="absolute top-1/2 flex will-change-transform h-[60vh] max-h-[520px] w-[min(340px,80vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl max-md:!left-1/2"
     >
       <span className="hud self-start rounded-full border border-border px-3 py-1 text-[10px] text-primary">0{i + 1} // {c.tag}</span>
       <h3 className="display-title mt-3 text-4xl">{c.title}</h3>
@@ -40,9 +42,11 @@ function FanCard({ i, progress }: { i: number; progress: ReturnType<typeof useSc
 
 export function Expertise() {
   const wave1 = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: wave1, offset: ["start start", "end end"] });
+  const { scrollYProgress: raw1 } = useScroll({ target: wave1, offset: ["start start", "end end"] });
+  const scrollYProgress = useSpring(raw1, { stiffness: 60, damping: 22, mass: 0.6 });
   const wave2 = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: p2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
+  const { scrollYProgress: raw2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
+  const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
   const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
 
   return (
@@ -67,7 +71,7 @@ export function Expertise() {
           <h3 className="display-title mt-3 px-8 text-6xl md:px-16 md:text-8xl">
             Beyond the <span className="text-primary">core stack</span>
           </h3>
-          <motion.div style={{ x }} className="mt-12 flex gap-6 pl-8">
+          <motion.div style={{ x }} className="mt-12 flex gap-6 pl-8 will-change-transform">
             {OTHER.map((o) => (
               <article key={o.n} className="relative h-[46vh] min-h-[320px] w-[min(420px,80vw)] shrink-0 overflow-hidden rounded-[28px] border border-border bg-card p-8">
                 <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[24px] border-primary/20" />
