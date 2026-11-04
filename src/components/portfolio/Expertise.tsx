@@ -74,13 +74,10 @@ export function Expertise() {
   const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
   const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
 
-  // Phase 1: word fades in, centered. Phase 2: word fades out, subtitle appears centered.
-  // Phase 3: subtitle glides to the top as the cards fan in.
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], [0, 1, 1, 0]);
-  const titleScale = useTransform(scrollYProgress, [0, 0.14], [0.9, 1]);
-  const titleY = useTransform(scrollYProgress, [0, 0.14, 0.3, 0.42], ["6vh", "0vh", "0vh", "-6vh"]);
-  const subOpacity = useTransform(scrollYProgress, [0.3, 0.44], [0, 1]);
-  const subY = useTransform(scrollYProgress, [0.3, 0.44, 0.52, 0.64], ["4vh", "0vh", "0vh", "-34vh"]);
+  // Phase 1: EXPERTISE reveals letter-by-letter left→right, then fades out right→left.
+  // Phase 2: the subtitle words fade in left→right while the cards fan in simultaneously.
+  // Phase 3: subtitle glides to the top.
+  const subY = useTransform(scrollYProgress, [0.5, 0.62], ["0vh", "-34vh"]);
 
   return (
     <section id="expertise">
