@@ -7,7 +7,7 @@ const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
-  const SLICES = 3;
+  void ready;
   return (
     <span className="relative inline-block">
       <motion.span
@@ -18,26 +18,6 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
       >
         {text}
       </motion.span>
-      {/* Narrowed and kept tight under the title so it never reaches the side
-          telemetry, the reticle, or the node sphere behind it. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-full mt-[0.02em] h-[0.7em] opacity-[0.78]"
-        style={{ transform: "scaleX(0.68)" }}
-      >
-        {Array.from({ length: SLICES }).map((_, i) => (
-          <motion.span
-            key={i}
-            className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
-            style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
-            initial={{ y: `${i * 0.08}em`, opacity: 1 }}
-            animate={ready ? { y: "-0.62em", opacity: 0 } : {}}
-            transition={{ duration: 1.4, delay: 2.3 + i * 0.1, ease: [0.65, 0, 0.35, 1] }}
-          >
-            {text}
-          </motion.span>
-        ))}
-      </span>
     </span>
   );
 }
@@ -52,7 +32,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const land = useMotionValue(0);
   useEffect(() => {
     if (!ready) return;
-    const controls = animate(land, 1, { duration: 1.8, delay: 2.4, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(land, 1, { duration: 1.4, delay: 1.2, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [ready, land]);
 
@@ -66,7 +46,7 @@ export function Hero({ ready }: { ready: boolean }) {
       <motion.div
         initial={{ scale: 0.58, borderColor: "transparent" }}
         animate={ready ? { scale: 1, borderColor: "var(--color-primary)" } : {}}
-        transition={{ duration: 2.2, delay: 0.6, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 1.3, delay: 0, ease: [0.65, 0, 0.35, 1] }}
         className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary">
         {/* ruler */}
         <div className="absolute inset-x-0 top-0 h-12 overflow-hidden">
@@ -92,7 +72,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : {}}
-            transition={{ duration: 1, delay: 2.4 }}
+            transition={{ duration: 1, delay: 1.2 }}
             className="max-w-xl text-xs uppercase leading-relaxed text-muted-foreground md:text-sm"
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
@@ -117,7 +97,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreLift, scale: coreGrow }}
-          className="absolute -bottom-[6%] left-1/2 z-20 h-[64%] w-[min(1150px,100%)] -translate-x-1/2"
+          className="absolute bottom-0 left-1/2 z-20 h-[52%] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>

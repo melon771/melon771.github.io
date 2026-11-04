@@ -42,11 +42,13 @@ export function TensorCore() {
     window.addEventListener("mousemove", onMove);
 
     const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      canvas.width = r.width * devicePixelRatio;
-      canvas.height = r.height * devicePixelRatio;
+      // offset sizes ignore parent CSS scale (zoom-in), so labels stay aligned
+      canvas.width = canvas.offsetWidth * devicePixelRatio;
+      canvas.height = canvas.offsetHeight * devicePixelRatio;
     };
     resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
     window.addEventListener("resize", resize);
 
     const draw = (time: number) => {
@@ -150,6 +152,7 @@ export function TensorCore() {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("resize", resize);
+      ro.disconnect();
     };
   }, []);
 
