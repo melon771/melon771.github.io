@@ -109,7 +109,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="hud mt-2 text-center text-[9px] text-muted-foreground">SCROLL_GYRO</p>
         </motion.div>
 
-        <div className="relative z-10 flex flex-col items-center px-6 pt-2 text-center">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center">
           <motion.p
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : {}}
