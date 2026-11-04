@@ -62,7 +62,7 @@
   --color-forest: var(--forest);
   --color-lime: var(--lime);
   --color-ink: var(--ink);
-  --font-display: "Big Shoulders Display", "Anton", sans-serif;
+  --font-display: "Anton", "Big Shoulders Display", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
@@ -135,10 +135,10 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 }
 @utility display-title {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.82;
-  letter-spacing: 0.005em;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
 }
 @utility hud { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 
