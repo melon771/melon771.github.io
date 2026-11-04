@@ -130,7 +130,7 @@ export function Hero({ ready }: { ready: boolean }) {
             >
               Yash Shende
             </motion.p>
-            <h1 className="display-title mt-2 flex h-[19.5vw] items-center justify-center whitespace-nowrap text-[15vw] text-primary">
+            <h1 className="display-title mt-2 flex h-[18.5vw] items-center justify-center whitespace-nowrap text-[13vw] text-primary">
               <span className="display-tall inline-block">
                 <Echo text="Software Developer" ready={ready} />
               </span>
