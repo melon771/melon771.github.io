@@ -58,8 +58,8 @@ export function Hero({ ready }: { ready: boolean }) {
 
   const coreY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const coreScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
-  const coreLift = useTransform([coreY, land], (v) => (v[0] ?? 0) + (1 - (v[1] ?? 1)) * -300);
-  const coreGrow = useTransform([coreScale, land], (v) => (v[0] ?? 1) * (1 + (1 - (v[1] ?? 1)) * 0.1));
+  const coreLift = useTransform([coreY, land], (v: number[]) => (v[0] ?? 0) + (1 - (v[1] ?? 1)) * -300);
+  const coreGrow = useTransform([coreScale, land], (v: number[]) => (v[0] ?? 1) * (1 + (1 - (v[1] ?? 1)) * 0.1));
 
   return (
     <section ref={ref} className="relative min-h-[110vh] px-3 pb-0 pt-20 md:px-8">
