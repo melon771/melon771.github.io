@@ -34,7 +34,10 @@ function SweepWords({ text, progress, fadeIn, fadeOut, className }: {
   return (
     <span className={className}>
       {words.map((w, i) => (
-        <SweepChar key={i} ch={w} i={i} n={words.length} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} />
+        <span key={i}>
+          <SweepChar ch={w} i={i} n={words.length} progress={progress} fadeIn={fadeIn} fadeOut={fadeOut} />
+          {i < words.length - 1 ? " " : null}
+        </span>
       ))}
     </span>
   );
