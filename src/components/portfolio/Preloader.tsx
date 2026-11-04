@@ -66,7 +66,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         setWipe(true);
         onDone();
       }, 350);
-      const b = setTimeout(() => setGone(true), 2000);
+      const b = setTimeout(() => setGone(true), 2900);
       return () => {
         clearTimeout(a);
         clearTimeout(b);
