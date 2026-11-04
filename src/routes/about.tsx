@@ -47,7 +47,7 @@ function About() {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="display-title mt-12 text-[22vw] text-primary md:text-[15vw]"
+          className="display-title squeezed mt-12 text-[22vw] text-primary md:text-[15vw]"
         >
           About
         </motion.h1>

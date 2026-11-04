@@ -29,17 +29,24 @@ export function AboutTeaser() {
             </motion.div>
           ))}
         </div>
-        <motion.h2
-          initial={{ y: 80, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="display-title mt-10 text-center text-[24vw] text-primary md:text-[16vw]"
-        >
-          About
-        </motion.h2>
-        <div className="mx-auto mt-10 grid max-w-6xl items-center gap-12 md:grid-cols-2">
-          <div className="relative mx-auto aspect-square w-full max-w-sm">
+        <div className="mx-auto mt-16 grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <div className="order-2 md:order-1">
+            <p className="hud text-sm text-primary">WHO AM I //</p>
+            <p className="display-title mt-6 text-4xl leading-tight md:text-5xl">
+              I'm Yash Shende, a software & AI developer combining <span className="text-primary">algorithmic precision</span> with scalable system architecture.
+            </p>
+            <p className="mt-6 max-w-md text-muted-foreground">
+              IIT Bombay junior building agentic AI systems and low-latency backends — incoming SDE intern at InMobi.
+            </p>
+            <Link
+              to="/about"
+              className="group mt-10 inline-flex items-center gap-3 rounded-full border border-foreground/30 px-7 py-4 text-sm font-bold transition-colors hover:border-primary"
+            >
+              ABOUT
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+          <div className="relative order-1 mx-auto aspect-square w-full max-w-sm md:order-2">
             {[100, 80, 60].map((s, i) => (
               <div
                 key={s}
@@ -64,17 +71,6 @@ export function AboutTeaser() {
                 style={{ transform: "scale(1.06)" }}
               />
             </div>
-          </div>
-          <div>
-            <p className="display-title text-4xl leading-tight md:text-5xl">
-              I'm Yash Shende, a software & AI developer combining <span className="text-primary">algorithmic precision</span> with scalable system architecture.
-            </p>
-            <Link
-              to="/about"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform hover:scale-105"
-            >
-              EXPLORE FULL STORY / ABOUT <span>→</span>
-            </Link>
           </div>
         </div>
       </div>
