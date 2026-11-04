@@ -4,12 +4,22 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
-// Main title with a white sliced echo stacked just beneath it.
+// Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
+  const ease = [0.16, 1, 0.3, 1] as const;
   const SLICES = 3;
   return (
     <span className="relative inline-block">
-      <span className="relative block">{text}</span>
+      <motion.span
+        className="relative block"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.1, ease }}
+      >
+        {text}
+      </motion.span>
+      {/* Narrowed and kept tight under the title so it never reaches the side
+          telemetry, the reticle, or the node sphere behind it. */}
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-full mt-[0.02em] h-[0.7em] opacity-[0.78]"
