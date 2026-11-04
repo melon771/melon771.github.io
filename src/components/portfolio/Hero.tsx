@@ -52,7 +52,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const land = useMotionValue(0);
   useEffect(() => {
     if (!ready) return;
-    const controls = animate(land, 1, { duration: 2, delay: 1.1, ease: [0.22, 1, 0.36, 1] });
+    const controls = animate(land, 1, { duration: 1.9, delay: 1.8, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [ready, land]);
 
