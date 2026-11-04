@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { CircuitCard } from "./Art";
-import neonY from "@/assets/neon-y.png.asset.json";
+import neonY from "@/assets/neon-y-glow.png.asset.json";
 
 export function AboutTeaser() {
   const ref = useRef<HTMLElement>(null);
@@ -48,14 +48,14 @@ export function AboutTeaser() {
               />
             ))}
             <div
-              className="absolute inset-[14%] rounded-full"
-              style={{ background: "radial-gradient(circle, rgba(45,226,255,0.22), transparent 66%)" }}
+              className="absolute inset-[8%] rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(45,226,255,0.18), transparent 62%)" }}
             />
             <img
               src={neonY.url}
               alt="Yash Shende neon monogram"
-              className="animate-glitch absolute inset-[15%] object-contain mix-blend-screen"
-              style={{ filter: "drop-shadow(0 0 26px rgba(45,226,255,0.38))" }}
+              className="animate-glitch absolute inset-[13%] object-contain"
+              style={{ filter: "drop-shadow(0 0 28px rgba(45,226,255,0.45))" }}
             />
           </div>
           <div>
