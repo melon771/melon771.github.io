@@ -23,9 +23,9 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
           <motion.span
             key={i}
             className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
-            style={{ clipPath: "inset(62% 0 0 0)" }}
-            initial={{ y: `${0.4 + i * 0.24}em`, opacity: 0 }}
-            animate={ready ? { y: `${i * 0.24}em`, opacity: 1 } : {}}
+            style={{ clipPath: `inset(${62 + i * 9.5}% 0 ${28.5 - i * 9.5}% 0)` }}
+            initial={{ y: `${0.3 + i * 0.17}em`, opacity: 0 }}
+            animate={ready ? { y: `${i * 0.17}em`, opacity: 1 } : {}}
             transition={{ duration: 1.2, delay: 0.5 + i * 0.12, ease }}
           >
             {text}
