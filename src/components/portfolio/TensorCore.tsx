@@ -58,7 +58,7 @@ export function TensorCore() {
       const cx = W / 2, cy = H / 2;
       ctx.clearRect(0, 0, W, H);
       const ay = t * 0.35 + mouse.x, ax = 0.35 + mouse.y;
-      const project = (p: number[], scale = 1) => {
+      const project = (p: readonly number[], scale = 1) => {
         let [x, y, z] = p.map((n) => n * scale) as [number, number, number];
         const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
         [x, z] = [x * cy1 + z * sy1, -x * sy1 + z * cy1];

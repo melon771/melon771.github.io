@@ -19,7 +19,7 @@ function FanCard({ i, progress }: { i: number; progress: ReturnType<typeof useSc
   const start = i * 0.18;
   const y = useTransform(progress, [start, start + 0.25], ["120vh", "0vh"]);
   const rotate = useTransform(progress, [start, start + 0.25], [20, (i - 1) * 7]);
-  const c = CARDS[i];
+  const c = CARDS[i]!;
   return (
     <motion.article
       style={{ y, rotate, left: `calc(50% + ${(i - 1) * 26}%)` }}

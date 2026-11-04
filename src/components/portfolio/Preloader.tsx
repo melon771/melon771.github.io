@@ -64,6 +64,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         clearTimeout(b);
       };
     }
+    return undefined;
   }, [pct, onDone]);
 
   if (gone) return null;
