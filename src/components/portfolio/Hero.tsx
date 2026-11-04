@@ -15,13 +15,16 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
   return (
     <span className="relative inline-block">
       {Array.from({ length: ECHO_COPIES }).map((_, i) => {
-        const off = (i + 1) * ECHO_STEP;
+        // Each band reveals a different slice of the letters (tops first, bottoms
+        // last) so the stack reads like a scanned copy of the title.
+        const lift = (ECHO_COPIES - 1 - i) * 0.13;
+        const off = (i + 1) * ECHO_STEP + lift;
         return (
           <motion.span
             key={i}
             aria-hidden
             className="pointer-events-none absolute inset-0 block text-foreground"
-            style={{ clipPath: `inset(calc(100% - ${ECHO_BAND}em) -2% -0.05em -2%)`, zIndex: 0 }}
+            style={{ clipPath: `inset(calc(100% - ${ECHO_BAND + lift}em) -2% calc(${lift}em - 0.05em) -2%)`, zIndex: 0 }}
             initial={{ y: `${off}em`, opacity: 1 }}
             animate={ready ? { y: "0em", opacity: 0 } : {}}
             transition={{
