@@ -4,40 +4,36 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
-// Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
+// Main title with a stack of white full-width copies peeking out beneath it as
+// thin horizontal bands (like the reference). They collapse up into the title
+// once the frame has zoomed to full size, leaving only the yellow title.
+const ECHO_COPIES = 5;
+const ECHO_STEP = 0.085; // em between bands
+const ECHO_BAND = 0.055; // em of each band left visible
+
 function Echo({ text, ready }: { text: string; ready: boolean }) {
-  const ease = [0.16, 1, 0.3, 1] as const;
-  const SLICES = 3;
   return (
     <span className="relative inline-block">
-      <motion.span
-        className="relative block"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.1, ease }}
-      >
-        {text}
-      </motion.span>
-      {/* Narrowed and kept tight under the title so it never reaches the side
-          telemetry, the reticle, or the node sphere behind it. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-full mt-[0.02em] h-[0.7em] opacity-[0.78]"
-        style={{ transform: "scaleX(0.68)" }}
-      >
-        {Array.from({ length: SLICES }).map((_, i) => (
+      {Array.from({ length: ECHO_COPIES }).map((_, i) => {
+        const off = (i + 1) * ECHO_STEP;
+        return (
           <motion.span
             key={i}
-            className="absolute inset-x-0 top-0 block whitespace-nowrap text-foreground"
-            style={{ clipPath: `inset(${66 + i * 8}% 0 ${26 - i * 8}% 0)` }}
-            initial={{ y: `${i * 0.08}em`, opacity: 1 }}
-            animate={ready ? { y: "-0.62em", opacity: 0 } : {}}
-            transition={{ duration: 1.4, delay: 2.3 + i * 0.1, ease: [0.65, 0, 0.35, 1] }}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 block text-foreground"
+            style={{ clipPath: `inset(calc(100% - ${ECHO_BAND}em) -2% -0.05em -2%)`, zIndex: 0 }}
+            initial={{ y: `${off}em`, opacity: 1 }}
+            animate={ready ? { y: "0em", opacity: 0 } : {}}
+            transition={{
+              y: { duration: 1.5, delay: 2.4 + (ECHO_COPIES - 1 - i) * 0.09, ease: [0.65, 0, 0.35, 1] },
+              opacity: { duration: 0.5, delay: 3.4 + (ECHO_COPIES - 1 - i) * 0.09, ease: "easeOut" },
+            }}
           >
             {text}
           </motion.span>
-        ))}
-      </span>
+        );
+      })}
+      <span className="relative z-10 block">{text}</span>
     </span>
   );
 }
