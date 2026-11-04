@@ -2,17 +2,28 @@ import { motion, useScroll, useSpring, useTransform, type MotionValue } from "fr
 import { useRef } from "react";
 import { DagArt, MeshArt, ServerArt } from "./Art";
 
+function TreeArt() {
+  const nodes: [number, number][] = [[50,14],[28,42],[72,42],[16,72],[40,72],[60,72],[84,72]];
+  const edges: [number, number][] = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+  return (
+    <svg viewBox="0 0 100 90" className="h-full w-full">
+      {edges.map(([a,b],i)=><line key={i} x1={nodes[a]![0]} y1={nodes[a]![1]} x2={nodes[b]![0]} y2={nodes[b]![1]} stroke="var(--color-primary)" strokeWidth="1.5" />)}
+      {nodes.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="6" fill={i===0?"var(--color-primary)":"var(--color-background)"} stroke="var(--color-primary)" strokeWidth="1.5" />)}
+    </svg>
+  );
+}
+
 const CARDS = [
+  { tag: "C++ & Problem Solving", title: "Data Structures & Algorithms", copy: "Graphs, DP, trees and greedy strategies — sharpened through competitive coding (LeetCode melon771).", Art: TreeArt },
   { tag: "Low-Latency SDE", title: "Backend & Distributed Systems", copy: "Engineering real-time event pipelines and microservices with FastAPI, RabbitMQ, and PostgreSQL.", Art: ServerArt },
   { tag: "Agentic AI & RAG", title: "Multi-Agent & LLM Systems", copy: "Building autonomous LangGraph & Google ADK workflows with 95%+ retrieval accuracy.", Art: DagArt },
   { tag: "GANs & Ensembles", title: "Deep Learning & Vision", copy: "Training StyleGAN, DCGAN, and LSTM Autoencoders in PyTorch with SHAP explainability.", Art: MeshArt },
 ];
 
 const OTHER = [
-  { n: "01", t: "Algorithms & Competitive Coding", d: "C++, data structures, LeetCode melon771." },
-  { n: "02", t: "Real-Time Anomaly & Risk Engines", d: "50K+ event stream feature engineering." },
-  { n: "03", t: "Synthetic Voice & Conversational AI", d: "Google Journey & Neural2 TTS pipelines." },
-  { n: "04", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
+  { n: "01", t: "Real-Time Anomaly & Risk Engines", d: "50K+ event stream feature engineering." },
+  { n: "02", t: "Synthetic Voice & Conversational AI", d: "Google Journey & Neural2 TTS pipelines." },
+  { n: "03", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
 ];
 
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
@@ -63,17 +74,28 @@ const CROSS = CARD_START + CARD_DUR * (1 - Math.cbrt(CARD_HALF / CARD_TRAVEL));
 // the words lift and dissolve just before that happens
 const SUB_OUT: [number, number] = [CROSS - 0.1, CROSS - 0.05];
 
-function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
+// The entry timeline above runs inside the first SEQ share of the section;
+// the remaining scroll is a hold where cards float and the page fades to black.
+const SEQ = 0.72;
+const HOLD: [number, number] = [0.8, 1];
+
+function FanCard({ i, progress, raw }: { i: number; progress: MotionValue<number>; raw: MotionValue<number> }) {
+  const mid = (CARDS.length - 1) / 2;
+  const float = useTransform(raw, (v) => {
+    const t = Math.max(0, (v - HOLD[0]) / (HOLD[1] - HOLD[0]));
+    return Math.sin(t * Math.PI * 2 + i * 1.1) * 18 * Math.min(1, t * 4);
+  });
   const start = CARD_START + i * CARD_STEP;
   const y = useTransform(progress, [start, start + CARD_DUR], ["110vh", "0vh"], { ease: easeOut });
-  const rotate = useTransform(progress, [start, start + CARD_DUR], [14, (i - 1) * 7], { ease: easeOut });
+  const rotate = useTransform(progress, [start, start + CARD_DUR], [14, (i - mid) * 6], { ease: easeOut });
   const scale = useTransform(progress, [start, start + CARD_DUR], [0.9, 1], { ease: easeOut });
   const c = CARDS[i]!;
   return (
     <motion.article
-      style={{ y, rotate, scale, left: `calc(50% + ${(i - 1) * 26}%)` }}
-      className="absolute top-1/2 flex will-change-transform h-[60vh] max-h-[520px] w-[min(340px,80vw)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl max-md:!left-1/2"
+      style={{ y, rotate, scale, left: `calc(50% + ${(i - mid) * 22}%)` }}
+      className="absolute top-1/2 h-[60vh] max-h-[520px] w-[min(300px,80vw)] -translate-x-1/2 -translate-y-1/2 will-change-transform max-md:!left-1/2"
     >
+    <motion.div style={{ y: float }} className="flex h-full w-full flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl">
       <span className="hud self-start rounded-full border border-border px-3 py-1 text-[10px] text-primary">0{i + 1} // {c.tag}</span>
       <h3 className="display-title mt-3 text-4xl">{c.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{c.copy}</p>
@@ -83,6 +105,7 @@ function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) 
           VIEW <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
         </a>
       </div>
+    </motion.div>
     </motion.article>
   );
 }
@@ -90,7 +113,9 @@ function FanCard({ i, progress }: { i: number; progress: MotionValue<number> }) 
 export function Expertise() {
   const wave1 = useRef<HTMLDivElement>(null);
   const { scrollYProgress: raw1 } = useScroll({ target: wave1, offset: ["start start", "end end"] });
-  const scrollYProgress = useSpring(raw1, { stiffness: 60, damping: 22, mass: 0.6 });
+  const smooth1 = useSpring(raw1, { stiffness: 60, damping: 22, mass: 0.6 });
+  const scrollYProgress = useTransform(smooth1, (v) => v / SEQ);
+  const dark = useTransform(smooth1, HOLD, [0, 1]);
   const wave2 = useRef<HTMLDivElement>(null);
   const { scrollYProgress: raw2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
   const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
@@ -105,7 +130,7 @@ export function Expertise() {
 
   return (
     <section id="expertise">
-      <div ref={wave1} className="relative h-[420vh] bg-primary">
+      <div ref={wave1} className="relative h-[600vh] bg-primary">
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="checker absolute inset-x-0 top-0 h-4" />
           <h2 className="display-title absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[24vw] text-primary-foreground md:text-[17vw]">
@@ -119,8 +144,9 @@ export function Expertise() {
           >
             <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.42, 0.56]} fadeOut={SUB_OUT} outDur={0.03} />
           </motion.p>
-          {[0, 1, 2].map((i) => (
-            <FanCard key={i} i={i} progress={scrollYProgress} />
+          <motion.div style={{ opacity: dark }} className="pointer-events-none absolute inset-0 bg-background" />
+          {CARDS.map((_, i) => (
+            <FanCard key={i} i={i} progress={scrollYProgress} raw={smooth1} />
           ))}
         </div>
       </div>
