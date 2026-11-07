@@ -1,8 +1,39 @@
 import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
+
+function SystemStatusBadge() {
+  const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const updateCoordinates = (event: MouseEvent) => {
+      setCoordinates({ x: event.clientX, y: event.clientY });
+    };
+    window.addEventListener("mousemove", updateCoordinates);
+    return () => window.removeEventListener("mousemove", updateCoordinates);
+  }, []);
+
+  return (
+    <div className="hud flex min-w-[190px] flex-col gap-1.5 rounded-sm border border-primary/20 bg-background/55 px-3 py-2 text-[9px] text-muted-foreground shadow-sm backdrop-blur-sm">
+      <div className="flex items-center gap-2 text-foreground">
+        <span className="size-1.5 animate-pulse rounded-full bg-lime" />
+        <span>SYS_STATUS // SECURE</span>
+      </div>
+      <span className="tabular-nums">COORD // X:{String(coordinates.x).padStart(4, "0")} Y:{String(coordinates.y).padStart(4, "0")}</span>
+    </div>
+  );
+}
+
+function NetworkStatusBadge() {
+  return (
+    <div className="hud flex min-w-[190px] flex-col gap-1.5 rounded-sm border border-primary/20 bg-background/55 px-3 py-2 text-[9px] text-muted-foreground shadow-sm backdrop-blur-sm">
+      <span>THROUGHPUT // <span className="text-primary">50K+ EVT/S</span></span>
+      <span>LATENCY // <span className="text-primary">0.4MS</span></span>
+    </div>
+  );
+}
 
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
@@ -66,6 +97,8 @@ export function Hero({ ready }: { ready: boolean }) {
 
         </div>
 
+        <div aria-hidden="true" className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[40%]" />
+
         {/* center content */}
         <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center">
           <motion.p
@@ -101,6 +134,11 @@ export function Hero({ ready }: { ready: boolean }) {
         >
           <TensorCore />
         </motion.div>
+
+        <div className="pointer-events-none absolute inset-x-5 bottom-5 z-30 hidden items-end justify-between gap-4 lg:flex">
+          <SystemStatusBadge />
+          <NetworkStatusBadge />
+        </div>
       </motion.div>
     </section>
   );
