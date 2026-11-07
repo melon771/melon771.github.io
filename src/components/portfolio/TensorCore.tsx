@@ -56,7 +56,8 @@ export function TensorCore() {
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
       const W = canvas.width, H = canvas.height;
-      const R = Math.min(W, H) * 0.448;
+      const radiusScale = window.innerWidth < 640 ? 0.32 : 0.448;
+      const R = Math.min(W, H) * radiusScale;
       const cx = W / 2, cy = H / 2;
       ctx.clearRect(0, 0, W, H);
       const ay = t * 0.35 + mouse.x, ax = 0.35 + mouse.y;
