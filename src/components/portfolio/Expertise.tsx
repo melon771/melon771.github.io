@@ -1,5 +1,5 @@
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DagArt, MeshArt, ServerArt } from "./Art";
 
 function TreeArt() {
@@ -95,7 +95,13 @@ function FanCard({ i, progress, raw }: { i: number; progress: MotionValue<number
       style={{ y, rotate, scale, left: `calc(50% + ${(i - mid) * 22}%)` }}
       className="absolute top-1/2 h-[60vh] max-h-[520px] w-[min(300px,80vw)] -translate-x-1/2 -translate-y-1/2 will-change-transform max-md:!left-1/2"
     >
-    <motion.div style={{ y: float }} className="flex h-full w-full flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl">
+    <motion.div
+      style={{ y: float }}
+      whileHover={{ scale: 1.025 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: "spring", stiffness: 240, damping: 24, mass: 0.35 }}
+      className="flex h-full w-full touch-manipulation flex-col rounded-[28px] bg-background p-7 text-foreground shadow-2xl"
+    >
       <span className="hud self-start rounded-full border border-border px-3 py-1 text-[10px] text-primary">0{i + 1} // {c.tag}</span>
       <h3 className="display-title mt-3 text-4xl">{c.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{c.copy}</p>
@@ -113,13 +119,36 @@ function FanCard({ i, progress, raw }: { i: number; progress: MotionValue<number
 export function Expertise() {
   const wave1 = useRef<HTMLDivElement>(null);
   const { scrollYProgress: raw1 } = useScroll({ target: wave1, offset: ["start start", "end end"] });
-  const smooth1 = useSpring(raw1, { stiffness: 60, damping: 22, mass: 0.6 });
+  const smooth1 = useSpring(raw1, { stiffness: 72, damping: 32, mass: 0.45, restDelta: 0.001 });
   const scrollYProgress = useTransform(smooth1, (v) => v / SEQ);
   const dark = useTransform(smooth1, HOLD, [0, 1]);
   const wave2 = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [trackTravel, setTrackTravel] = useState(0);
   const { scrollYProgress: raw2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
-  const p2 = useSpring(raw2, { stiffness: 60, damping: 22, mass: 0.6 });
-  const x = useTransform(p2, [0, 1], ["5%", "-65%"]);
+  const p2 = useSpring(raw2, { stiffness: 72, damping: 32, mass: 0.45, restDelta: 0.001 });
+  const x = useTransform(p2, [0, 1], [0, -trackTravel]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const measureTravel = () => {
+      const viewport = track.parentElement;
+      if (!viewport) return;
+      setTrackTravel(Math.max(0, track.scrollWidth - viewport.clientWidth));
+    };
+
+    measureTravel();
+    const observer = new ResizeObserver(measureTravel);
+    observer.observe(track);
+    if (track.parentElement) observer.observe(track.parentElement);
+    window.addEventListener("resize", measureTravel);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measureTravel);
+    };
+  }, []);
 
   // Phase 1: EXPERTISE reveals letter-by-letter left→right.
   // Phase 2: it dissolves away slowly, right→left, and is fully gone by ~0.40.
@@ -156,7 +185,7 @@ export function Expertise() {
           <h3 className="display-title mt-3 px-8 text-6xl md:px-16 md:text-8xl">
             Beyond the <span className="text-primary">core stack</span>
           </h3>
-          <motion.div style={{ x }} className="mt-12 flex gap-6 pl-8 will-change-transform">
+          <motion.div ref={trackRef} style={{ x, willChange: "transform" }} className="mt-12 flex w-max gap-6 pl-8 pr-8 will-change-transform">
             {OTHER.map((o) => (
               <article key={o.n} className="relative h-[46vh] min-h-[320px] w-[min(420px,80vw)] shrink-0 overflow-hidden rounded-[28px] border border-border bg-card p-8">
                 <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[24px] border-primary/20" />
