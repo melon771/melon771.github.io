@@ -97,7 +97,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         </div>
 
-        <div aria-hidden="true" className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[40%]" />
+        <div aria-hidden="true" className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[24%]" />
 
         {/* center content */}
         <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center">
