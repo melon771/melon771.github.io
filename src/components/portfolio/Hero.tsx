@@ -46,7 +46,7 @@ export function Hero({ ready }: { ready: boolean }) {
         initial={{ scale: 0.58, borderColor: "transparent" }}
         animate={ready ? { scale: 1, borderColor: "var(--color-primary)" } : {}}
         transition={{ duration: 1.3, delay: 0, ease: [0.65, 0, 0.35, 1] }}
-        className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary">
+        className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary bg-hero-obsidian">
         {/* ruler */}
         <div className="absolute inset-x-0 top-0 h-12 overflow-hidden">
           <motion.div style={{ x: rulerX }} className="flex w-[140%] justify-between px-10">
@@ -97,7 +97,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           style={{ y: coreLift, scale: coreGrow }}
-          className="absolute bottom-0 left-1/2 z-20 h-[38%] lg:h-[52%] w-[min(1150px,100%)] -translate-x-1/2"
+          className="absolute bottom-0 left-1/2 z-20 h-[50vh] min-h-[300px] max-h-[450px] w-[min(1150px,100%)] -translate-x-1/2"
         >
           <TensorCore />
         </motion.div>

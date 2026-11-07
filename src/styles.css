@@ -62,6 +62,7 @@
   --color-forest: var(--forest);
   --color-lime: var(--lime);
   --color-ink: var(--ink);
+  --color-hero-obsidian: var(--hero-obsidian);
   --font-display: "Big Shoulders Display", "Anton", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -106,6 +107,7 @@
   --forest: oklch(0.3 0.06 165);
   --lime: oklch(0.93 0.13 120);
   --ink: oklch(0.17 0.006 270);
+  --hero-obsidian: oklch(0.183 0.008 281);
 }
 
 @layer base {
