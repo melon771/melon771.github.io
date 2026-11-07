@@ -56,7 +56,7 @@ export function TensorCore() {
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
       const W = canvas.width, H = canvas.height;
-      const R = Math.min(W, H) * 0.32;
+      const R = Math.min(W, H) * 0.448;
       const cx = W / 2, cy = H / 2;
       ctx.clearRect(0, 0, W, H);
       const ay = t * 0.35 + mouse.x, ax = 0.35 + mouse.y;
@@ -69,13 +69,6 @@ export function TensorCore() {
         const f = 3 / (3 + z);
         return [cx + x * R * f, cy + y * R * f, z, f] as [number, number, number, number];
       };
-      // glow
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
-      g.addColorStop(0, "rgba(255,214,0,0.28)");
-      g.addColorStop(1, "rgba(255,214,0,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-
       // morph
       const morph = v.map((p, i) => {
         const s = 1 + Math.sin(t * 1.6 + i) * 0.08;
@@ -105,36 +98,6 @@ export function TensorCore() {
         ctx.beginPath();
         ctx.arc(m[0], m[1], 3.5 * devicePixelRatio * m[3], 0, 7);
         ctx.fill();
-      });
-      // rings
-      [
-        { tilt: 1.1, dir: 1, r: 1.55 },
-        { tilt: -0.7, dir: -1, r: 1.75 },
-      ].forEach((ring, ri) => {
-        ctx.strokeStyle = gold;
-        ctx.globalAlpha = 0.7;
-        ctx.beginPath();
-        const pts: [number, number, number, number][] = [];
-        for (let i = 0; i <= 64; i++) {
-          const a = (i / 64) * Math.PI * 2;
-          const x = Math.cos(a) * ring.r, y0 = Math.sin(a) * ring.r;
-          const y = y0 * Math.cos(ring.tilt), z = y0 * Math.sin(ring.tilt);
-          const ca = Math.cos(t * 0.5 * ring.dir), sa = Math.sin(t * 0.5 * ring.dir);
-          const p = project([x * ca - z * sa, y, x * sa + z * ca]);
-          pts.push(p);
-          if (i === 0) ctx.moveTo(p[0], p[1]);
-          else ctx.lineTo(p[0], p[1]);
-        }
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-        for (let k = 0; k < 3; k++) {
-          const idx = Math.floor(((t * 0.15 * (ri + 1) + k / 3) % 1) * 64);
-          const p = pts[idx]!;
-          ctx.fillStyle = gold;
-          ctx.beginPath();
-          ctx.arc(p[0], p[1], 5 * devicePixelRatio, 0, 7);
-          ctx.fill();
-        }
       });
       // labels
       const anchors = [0, 3, 5, 6, 8, 11];
