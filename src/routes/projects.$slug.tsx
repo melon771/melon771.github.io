@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { PROJECTS } from "@/components/portfolio/data";
 import { Footer } from "@/components/portfolio/Footer";
+import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -64,6 +65,10 @@ function ProjectPage() {
           {p.summary}
         </motion.p>
 
+        <motion.div {...fade} className="mt-12 max-w-4xl overflow-hidden rounded-[28px] border border-border">
+          <ProjectVisual slug={p.slug} />
+        </motion.div>
+
         <motion.div {...fade} className="mt-14 grid gap-4 md:grid-cols-3">
           {p.impact.map((m) => (
             <div key={m.label} className="rounded-[28px] border border-border bg-card p-8">
@@ -88,7 +93,7 @@ function ProjectPage() {
                 transition={{ ...fade.transition, delay: i * 0.08 }}
                 className="flex gap-5 rounded-[24px] border border-border bg-card p-6"
               >
-                <span className="display-title text-3xl text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display-title w-10 shrink-0 text-3xl tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-base leading-relaxed text-muted-foreground md:text-lg">{step}</span>
               </motion.li>
             ))}

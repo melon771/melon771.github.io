@@ -56,11 +56,11 @@ function About() {
         </Block>
         <Block n="02" title="Current Work & Incoming Role">
           <p>Incoming <b className="text-foreground">SDE Intern at InMobi</b>, Bangalore (Summer 2027).</p>
-          <p>Research Intern alumnus at Info Me.</p>
+          <p>Previously a Research Intern at Info Me.</p>
           <p>Institute Internship Coordinator at IIT Bombay Placement Cell.</p>
         </Block>
         <Block n="03" title="Studying & Building">
-          <p>Deep reinforcement learning, multi-agent A2A orchestration, low-latency distributed queues, and explainable AI in high-frequency environments.</p>
+          <p>Currently exploring deep reinforcement learning, multi-agent AI systems, real-time data pipelines and explainable AI.</p>
         </Block>
         <section className="border-t border-border py-16">
           <p className="hud text-sm text-primary">04 // TECH STACK MATRIX</p>

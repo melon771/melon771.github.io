@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { CircuitCard } from "./Art";
-import yMonogram from "@/assets/y-monogram.png.asset.json";
+// Local copy: the Lovable asset URL (/__l5e/...) only resolves on Lovable hosting.
+import yMonogramUrl from "@/assets/y-monogram.png";
+const yMonogram = { url: yMonogramUrl };
 
 export function AboutTeaser() {
   const ref = useRef<HTMLElement>(null);

@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { PROJECTS } from "./data";
+import { ProjectVisual } from "./ProjectVisual";
 
 const THEMES = [
   { card: "bg-card text-foreground", sub: "text-muted-foreground", tag: "border-border" },
@@ -12,27 +13,11 @@ const THEMES = [
   { card: "bg-muted text-foreground", sub: "text-muted-foreground", tag: "border-border" },
 ];
 
-function Mockup({ i }: { i: number }) {
+function Mockup({ slug }: { slug: string }) {
   return (
-    <div className="h-full rounded-2xl bg-ink/80 p-4">
-      <div className="h-full rotate-[-3deg] rounded-xl border border-border bg-background p-4 shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03]">
-        <div className="mb-3 flex items-center gap-1.5">
-          {[0, 1, 2].map((d) => <span key={d} className="h-2.5 w-2.5 rounded-full bg-muted" />)}
-          <span className="hud ml-auto text-[9px] text-primary">LIVE ●</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {["EVENTS/S", "P99 MS", "ACCURACY"].map((k, j) => (
-            <div key={k} className="rounded-lg bg-muted p-2">
-              <p className="hud text-[8px] text-muted-foreground">{k}</p>
-              <p className="display-title text-2xl text-primary">{[`${50 + i * 7}K`, (0.4 + i / 10).toFixed(1), `${95 - i}%`][j]}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 flex h-28 items-end gap-1">
-          {Array.from({ length: 28 }).map((_, k) => (
-            <span key={k} className={`flex-1 rounded-sm ${k % 6 === i % 6 ? "bg-accent" : "bg-primary/70"}`} style={{ height: `${20 + ((k * 37 + i * 13) % 75)}%` }} />
-          ))}
-        </div>
+    <div className="flex h-full items-center rounded-2xl bg-ink/80 p-4">
+      <div className="w-full rotate-[-3deg] overflow-hidden rounded-xl border border-border bg-background shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-[1.03]">
+        <ProjectVisual slug={slug} variant="card" />
       </div>
     </div>
   );
@@ -81,6 +66,9 @@ function MoreWork() {
             className="group relative flex flex-col rounded-[28px] border border-border bg-card p-7 transition-colors hover:border-primary"
           >
             <Link to="/projects/$slug" params={{ slug: p.slug }} className="absolute inset-0 z-10 rounded-[28px]" aria-label={`Read more about ${p.title}`} />
+            <div className="-mx-2 -mt-2 mb-6 overflow-hidden rounded-2xl border border-border transition-transform duration-500 group-hover:scale-[1.02]">
+              <ProjectVisual slug={p.slug} variant="card" />
+            </div>
             <div className="flex items-start justify-between gap-3">
               <p className="hud text-[10px] text-primary">{p.role}</p>
               <span className="text-xl text-primary transition-transform group-hover:rotate-45">↗</span>
@@ -145,7 +133,7 @@ export function Projects() {
                   </div>
                 </div>
                 <div className="min-h-[320px] md:mt-12">
-                  <Mockup i={i} />
+                  <Mockup slug={p.slug} />
                 </div>
               </motion.article>
             </div>

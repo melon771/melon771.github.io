@@ -14,16 +14,16 @@ function TreeArt() {
 }
 
 const CARDS = [
-  { tag: "C++ & Problem Solving", title: "Data Structures & Algorithms", copy: "Graphs, DP, trees and greedy strategies — sharpened through competitive coding (LeetCode melon771).", Art: TreeArt },
-  { tag: "Low-Latency SDE", title: "Backend & Distributed Systems", copy: "Engineering real-time event pipelines and microservices with FastAPI, RabbitMQ, and PostgreSQL.", Art: ServerArt },
-  { tag: "Agentic AI & RAG", title: "Multi-Agent & LLM Systems", copy: "Building autonomous LangGraph & Google ADK workflows with 95%+ retrieval accuracy.", Art: DagArt },
-  { tag: "GANs & Ensembles", title: "Deep Learning & Vision", copy: "Training StyleGAN, DCGAN, and LSTM Autoencoders in PyTorch with SHAP explainability.", Art: MeshArt },
+  { tag: "C++ & Problem Solving", title: "Data Structures & Algorithms", copy: "Graphs, dynamic programming, trees and greedy algorithms, sharpened through 350+ LeetCode problems.", Art: TreeArt },
+  { tag: "Low-Latency SDE", title: "Backend & Distributed Systems", copy: "Building real-time event pipelines and backend services with FastAPI, RabbitMQ and PostgreSQL.", Art: ServerArt },
+  { tag: "Agentic AI & RAG", title: "Multi-Agent & LLM Systems", copy: "Building RAG pipelines with LangGraph and designing multi-agent systems with Google ADK.", Art: DagArt },
+  { tag: "GANs & Ensembles", title: "Deep Learning & Vision", copy: "Training GANs, LSTM autoencoders and Transformers in PyTorch, with SHAP for explainability.", Art: MeshArt },
 ];
 
 const OTHER = [
-  { n: "01", t: "Real-Time Anomaly & Risk Engines", d: "50K+ event stream feature engineering." },
-  { n: "02", t: "Synthetic Voice & Conversational AI", d: "Google Journey & Neural2 TTS pipelines." },
-  { n: "03", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator @ IIT Bombay." },
+  { n: "01", t: "Real-Time Anomaly & Risk Engines", d: "Feature engineering on 50K+ streaming events." },
+  { n: "02", t: "Synthetic Voice & Conversational AI", d: "Multilingual voice personas with Google Neural2 TTS." },
+  { n: "03", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator, IIT Bombay." },
 ];
 
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
