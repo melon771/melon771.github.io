@@ -4,6 +4,115 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
+function InteractiveDotGrid() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = canvas?.parentElement;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !host || !context) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pointer = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
+    let strength = 0;
+    let targetStrength = 0;
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+    let animationFrame = 0;
+    const spacing = 22;
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+
+    const draw = () => {
+      animationFrame = 0;
+      pointer.x += (pointer.targetX - pointer.x) * 0.16;
+      pointer.y += (pointer.targetY - pointer.y) * 0.16;
+      strength += (targetStrength - strength) * 0.14;
+
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = color;
+      for (let y = spacing / 2; y < height; y += spacing) {
+        for (let x = spacing / 2; x < width; x += spacing) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const influence = Math.exp(-(distance * distance) / (2 * 135 * 135)) * strength;
+          const offset = influence * 4;
+          const dotX = x + (distance > 0 ? (dx / distance) * offset : 0);
+          const dotY = y + (distance > 0 ? (dy / distance) * offset : 0);
+          const radius = 1.05 + influence * 0.65;
+
+          context.globalAlpha = 0.25 + influence * 0.32;
+          context.beginPath();
+          context.arc(dotX, dotY, radius, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+      context.globalAlpha = 1;
+
+      const stillMoving =
+        Math.abs(pointer.targetX - pointer.x) > 0.4 ||
+        Math.abs(pointer.targetY - pointer.y) > 0.4 ||
+        Math.abs(targetStrength - strength) > 0.004;
+      if (stillMoving) animationFrame = window.requestAnimationFrame(draw);
+    };
+
+    const scheduleDraw = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(draw);
+    };
+
+    const resize = () => {
+      const bounds = host.getBoundingClientRect();
+      width = host.clientWidth;
+      height = host.clientHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      scheduleDraw();
+    };
+
+    const movePointer = (event: PointerEvent) => {
+      if (reducedMotion) return;
+      const bounds = host.getBoundingClientRect();
+      const inside =
+        event.clientX >= bounds.left &&
+        event.clientX <= bounds.right &&
+        event.clientY >= bounds.top &&
+        event.clientY <= bounds.bottom;
+      if (inside) {
+        pointer.targetX = ((event.clientX - bounds.left) / bounds.width) * width;
+        pointer.targetY = ((event.clientY - bounds.top) / bounds.height) * height;
+        targetStrength = 1;
+      } else {
+        targetStrength = 0;
+      }
+      scheduleDraw();
+    };
+
+    const leaveHost = () => {
+      targetStrength = 0;
+      scheduleDraw();
+    };
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    window.addEventListener("pointermove", movePointer, { passive: true });
+    host.addEventListener("pointerleave", leaveHost);
+    resize();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointermove", movePointer);
+      host.removeEventListener("pointerleave", leaveHost);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full" />;
+}
+
 function SystemStatusBadge() {
   const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
 
@@ -77,7 +186,8 @@ export function Hero({ ready }: { ready: boolean }) {
         initial={{ scale: 0.58, borderColor: "transparent" }}
         animate={ready ? { scale: 1, borderColor: "var(--color-primary)" } : {}}
         transition={{ duration: 1.3, delay: 0, ease: [0.65, 0, 0.35, 1] }}
-        className="dot-grid relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary bg-hero-obsidian">
+        className="relative h-[calc(100vh-6rem)] min-h-[640px] overflow-hidden rounded-[36px] border-[1.5px] border-primary bg-hero-obsidian">
+        <InteractiveDotGrid />
         {/* ruler */}
         <div className="absolute inset-x-0 top-0 h-12 overflow-hidden">
           <motion.div style={{ x: rulerX }} className="flex w-[140%] justify-between px-10">
