@@ -135,15 +135,6 @@ function SystemStatusBadge() {
   );
 }
 
-function NetworkStatusBadge() {
-  return (
-    <div className="hud flex min-w-[190px] flex-col gap-1.5 rounded-sm border border-primary/20 bg-background/55 px-3 py-2 text-[9px] text-muted-foreground shadow-sm backdrop-blur-sm">
-      <span>THROUGHPUT // <span className="text-primary">50K+ EVT/S</span></span>
-      <span>LATENCY // <span className="text-primary">0.4MS</span></span>
-    </div>
-  );
-}
-
 // Main title with a white sliced echo stacked just beneath it, rising in strip by strip.
 function Echo({ text, ready }: { text: string; ready: boolean }) {
   const ease = [0.16, 1, 0.3, 1] as const;
@@ -247,7 +238,6 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <div className="pointer-events-none absolute inset-x-5 bottom-5 z-30 hidden items-end justify-between gap-4 lg:flex">
           <SystemStatusBadge />
-          <NetworkStatusBadge />
         </div>
       </motion.div>
     </section>
