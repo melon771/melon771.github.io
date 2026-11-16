@@ -64,8 +64,8 @@ function InteractiveDotGrid() {
 
     const resize = () => {
       const bounds = host.getBoundingClientRect();
-      width = bounds.width;
-      height = bounds.height;
+      width = host.clientWidth;
+      height = host.clientHeight;
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
@@ -82,8 +82,8 @@ function InteractiveDotGrid() {
         event.clientY >= bounds.top &&
         event.clientY <= bounds.bottom;
       if (inside) {
-        pointer.targetX = event.clientX - bounds.left;
-        pointer.targetY = event.clientY - bounds.top;
+        pointer.targetX = ((event.clientX - bounds.left) / bounds.width) * width;
+        pointer.targetY = ((event.clientY - bounds.top) / bounds.height) * height;
         targetStrength = 1;
       } else {
         targetStrength = 0;
