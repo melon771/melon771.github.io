@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useWipe } from "@/components/StripWipe";
+import { RESUME } from "./data";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export function Header() {
           <span className={`text-2xl text-primary transition-transform duration-500 ${open ? "rotate-45" : "group-hover:rotate-90"}`}>+</span>
         </button>
         <span className="hud hidden items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[11px] backdrop-blur md:flex">
-          <span className="h-2 w-2 rounded-full bg-primary" /> SDE INTERN @ INMOBI <span className="text-primary">• IIT BOMBAY</span>
+          <span className="h-2 w-2 rounded-full bg-primary" /> INCOMING SDE INTERN @ INMOBI <span className="text-primary">• SUMMER 2027</span>
         </span>
       </div>
       <Link to="/" hash="" aria-label="Home" className="absolute left-1/2 -translate-x-1/2">
@@ -31,15 +32,26 @@ export function Header() {
           <polygon points="20,2 28,20 20,38 12,20" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </Link>
-      <Link
-        to="/"
-        hash="contact"
-        onClick={() => setOpen(false)}
-        className="flex items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur"
-      >
-        CONTACT
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
-      </Link>
+      <div className="flex items-center gap-2">
+        <a
+          href={RESUME}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-1 rounded-full bg-primary py-1 pl-4 pr-1 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
+        >
+          RESUME
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-primary">↓</span>
+        </a>
+        <Link
+          to="/"
+          hash="contact"
+          onClick={() => setOpen(false)}
+          className="hidden items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur sm:flex"
+        >
+          CONTACT
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
+        </Link>
+      </div>
       <AnimatePresence>
         {open && (
           <motion.nav

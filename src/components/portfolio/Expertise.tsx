@@ -81,22 +81,34 @@ const HOLD: [number, number] = [0.8, 1];
 
 function FanCard({ i, progress, raw }: { i: number; progress: MotionValue<number>; raw: MotionValue<number> }) {
   const mid = (CARDS.length - 1) / 2;
+  // Hold: a slow, gentle bob (half a sine wave, ramped in) instead of a fast juggle.
+  const smoothstep = (t: number) => t * t * (3 - 2 * t);
   const float = useTransform(raw, (v) => {
-    const t = Math.max(0, (v - HOLD[0]) / (HOLD[1] - HOLD[0]));
-    return Math.sin(t * Math.PI * 2 + i * 1.1) * 18 * Math.min(1, t * 4);
+    const t = Math.min(1, Math.max(0, (v - HOLD[0]) / (HOLD[1] - HOLD[0])));
+    return Math.sin(t * Math.PI + i * 0.9) * 8 * smoothstep(Math.min(1, t * 3));
   });
+  // Exit: cards drift up, shrink slightly and dissolve into the black, staggered,
+  // finishing before the sticky unpins so the next section takes over cleanly.
+  const exitStart = 0.82 + i * 0.015;
+  const exitEnd = exitStart + 0.09;
+  const exitY = useTransform(raw, [exitStart, exitEnd], [0, -90], { ease: smoothstep });
+  const opacity = useTransform(raw, [exitStart, exitEnd], [1, 0], { ease: smoothstep });
+  const exitScale = useTransform(raw, [exitStart, exitEnd], [1, 0.92], { ease: smoothstep });
+  const innerY = useTransform([float, exitY], ([f, e]) => (f as number) + (e as number));
+
   const start = CARD_START + i * CARD_STEP;
   const y = useTransform(progress, [start, start + CARD_DUR], ["110vh", "0vh"], { ease: easeOut });
   const rotate = useTransform(progress, [start, start + CARD_DUR], [14, (i - mid) * 6], { ease: easeOut });
-  const scale = useTransform(progress, [start, start + CARD_DUR], [0.9, 1], { ease: easeOut });
+  const enterScale = useTransform(progress, [start, start + CARD_DUR], [0.9, 1], { ease: easeOut });
+  const scale = useTransform([enterScale, exitScale], ([a, b]) => (a as number) * (b as number));
   const c = CARDS[i]!;
   return (
     <motion.article
-      style={{ y, rotate, scale, left: `calc(50% + ${(i - mid) * 22}%)` }}
+      style={{ y, rotate, scale, opacity, left: `calc(50% + ${(i - mid) * 22}%)` }}
       className="absolute top-1/2 h-[60vh] max-h-[520px] w-[min(300px,80vw)] -translate-x-1/2 -translate-y-1/2 will-change-transform max-md:!left-1/2"
     >
     <motion.div
-      style={{ y: float }}
+      style={{ y: innerY }}
       whileHover={{ scale: 1.025 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 240, damping: 24, mass: 0.35 }}
@@ -121,7 +133,10 @@ export function Expertise() {
   const { scrollYProgress: raw1 } = useScroll({ target: wave1, offset: ["start start", "end end"] });
   const smooth1 = useSpring(raw1, { stiffness: 72, damping: 32, mass: 0.45, restDelta: 0.001 });
   const scrollYProgress = useTransform(smooth1, (v) => v / SEQ);
-  const dark = useTransform(smooth1, HOLD, [0, 1]);
+  // Driven by raw scroll (no spring lag) and finished before the sticky unpins,
+  // so the hand-off to the black section below has no visible seam.
+  // Spread over ~150vh of scroll with a soft ease-in so the colour shift is gradual.
+  const dark = useTransform(raw1, [0.7, 0.95], [0, 1], { ease: (t) => t * t * t * (t * (6 * t - 15) + 10) });
   const wave2 = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [trackTravel, setTrackTravel] = useState(0);
@@ -173,7 +188,7 @@ export function Expertise() {
           >
             <SweepWords text="A blend of system design, algorithmic thinking, and applied AI." progress={scrollYProgress} fadeIn={[0.42, 0.56]} fadeOut={SUB_OUT} outDur={0.03} />
           </motion.p>
-          <motion.div style={{ opacity: dark }} className="pointer-events-none absolute inset-0 bg-background" />
+          <motion.div style={{ opacity: dark, willChange: "opacity", transform: "translateZ(0)" }} className="pointer-events-none absolute inset-0 bg-background" />
           {CARDS.map((_, i) => (
             <FanCard key={i} i={i} progress={scrollYProgress} raw={smooth1} />
           ))}

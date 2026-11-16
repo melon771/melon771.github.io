@@ -58,12 +58,58 @@ function Marquee() {
   );
 }
 
+const FEATURED = PROJECTS.filter((p) => p.featured);
+const MORE = PROJECTS.filter((p) => !p.featured);
+
+function MoreWork() {
+  return (
+    <div className="mx-auto mt-16 max-w-7xl px-3 md:px-8">
+      <div className="flex items-end justify-between gap-4 border-b border-border pb-6">
+        <h3 className="display-title text-5xl md:text-7xl">
+          More <span className="text-primary">work</span>
+        </h3>
+        <p className="hud text-xs text-muted-foreground">{MORE.length} more · experience & builds</p>
+      </div>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {MORE.map((p, i) => (
+          <motion.article
+            key={p.slug}
+            initial={{ y: 40, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex flex-col rounded-[28px] border border-border bg-card p-7 transition-colors hover:border-primary"
+          >
+            <Link to="/projects/$slug" params={{ slug: p.slug }} className="absolute inset-0 z-10 rounded-[28px]" aria-label={`Read more about ${p.title}`} />
+            <div className="flex items-start justify-between gap-3">
+              <p className="hud text-[10px] text-primary">{p.role}</p>
+              <span className="text-xl text-primary transition-transform group-hover:rotate-45">↗</span>
+            </div>
+            <h4 className="display-title mt-4 text-3xl md:text-4xl">{p.title}</h4>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.short}</p>
+            <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+              {p.tags.slice(0, 3).map((tg) => (
+                <span key={tg} className="hud rounded-full border border-border px-3 py-1 text-[10px]">{tg}</span>
+              ))}
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noreferrer" className="hud relative z-20 ml-auto text-[10px] text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+                  CODE ↗
+                </a>
+              )}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Projects() {
   return (
     <section id="projects" className="bg-background pb-24 pt-16">
       <Marquee />
       <div className="mt-8 px-3 md:px-8">
-        {PROJECTS.map((p, i) => {
+        {FEATURED.map((p, i) => {
           const t = THEMES[i % THEMES.length]!;
           return (
             <div key={p.title} className="sticky" style={{ top: `${80 + i * 14}px` }}>
@@ -106,6 +152,7 @@ export function Projects() {
           );
         })}
       </div>
+      <MoreWork />
     </section>
   );
 }

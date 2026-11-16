@@ -7,7 +7,7 @@ import { Footer } from "@/components/portfolio/Footer";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Yash Shende — IIT Bombay, InMobi SDE" },
+      { title: "About Yash Shende — IIT Bombay, Incoming SDE Intern @ InMobi" },
       { name: "description", content: "Academic journey, work, research interests and tech stack of Yash Shende." },
       { property: "og:title", content: "About Yash Shende" },
       { property: "og:description", content: "IIT Bombay junior, incoming SDE intern at InMobi, building agentic AI and low-latency systems." },
@@ -52,10 +52,10 @@ function About() {
           <span className="display-tall inline-block">About</span>
         </motion.h1>
         <Block n="01" title="College & Academic Journey">
-          <p>Junior at <b className="text-foreground">IIT Bombay</b>, B.Tech in Chemical Engineering with a Minor in Machine Learning & Data Science (CMinDS).</p>
+          <p>Junior at <b className="text-foreground">IIT Bombay</b>, B.Tech in Chemical Engineering with a Minor in Artificial Intelligence & Data Science from the Centre for Machine Intelligence & Data Science (C-MInDS).</p>
         </Block>
         <Block n="02" title="Current Work & Incoming Role">
-          <p>Incoming <b className="text-foreground">SDE Intern at InMobi</b>, Bangalore (Summer 2028).</p>
+          <p>Incoming <b className="text-foreground">SDE Intern at InMobi</b>, Bangalore (Summer 2027).</p>
           <p>Research Intern alumnus at Info Me.</p>
           <p>Institute Internship Coordinator at IIT Bombay Placement Cell.</p>
         </Block>

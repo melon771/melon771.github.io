@@ -81,9 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Yash Shende — Software Developer" },
-      { name: "description", content: "Portfolio of Yash Shende, IIT Bombay, incoming SDE at InMobi." },
+      { name: "description", content: "Portfolio of Yash Shende, IIT Bombay, incoming SDE intern at InMobi." },
       { name: "author", content: "Yash Shende" },
       { property: "og:type", content: "website" },
+      // Social preview card. Swap to an absolute URL (https://<your-domain>/og-image.png)
+      // once the site has a final domain: LinkedIn ignores relative image paths.
+      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

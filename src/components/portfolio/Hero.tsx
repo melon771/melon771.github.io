@@ -4,6 +4,13 @@ import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
 
+const STATS = [
+  { value: "99.58", label: "JEE Main percentile" },
+  { value: "350+", label: "LeetCode problems solved" },
+  { value: "40+", label: "Students mentored" },
+  { value: "18%", label: "YoY internship growth" },
+];
+
 function InteractiveDotGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -125,13 +132,10 @@ function SystemStatusBadge() {
   }, []);
 
   return (
-    <div className="hud flex min-w-[190px] flex-col gap-1.5 rounded-sm border border-primary/20 bg-background/55 px-3 py-2 text-[9px] text-muted-foreground shadow-sm backdrop-blur-sm">
-      <div className="flex items-center gap-2 text-foreground">
-        <span className="size-1.5 animate-pulse rounded-full bg-lime" />
-        <span>SYS_STATUS // SECURE</span>
-      </div>
-      <span className="tabular-nums">COORD // X:{String(coordinates.x).padStart(4, "0")} Y:{String(coordinates.y).padStart(4, "0")}</span>
-    </div>
+    <span aria-hidden="true" className="hud text-[10px] tabular-nums text-muted-foreground/70">
+      <span className="text-primary">X</span> {String(coordinates.x).padStart(4, "0")}
+      <span className="ml-3 text-primary">Y</span> {String(coordinates.y).padStart(4, "0")}
+    </span>
   );
 }
 
@@ -172,7 +176,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const coreGrow = useTransform([coreScale, land], (v: number[]) => (v[0] ?? 1) * (1 - (1 - (v[1] ?? 1)) * 0.08));
 
   return (
-    <section ref={ref} className="relative min-h-[110vh] px-3 pb-0 pt-20 md:px-8">
+    <section ref={ref} className="relative px-3 pb-40 pt-20 md:px-8">
       <motion.div
         initial={{ scale: 0.58, borderColor: "transparent" }}
         animate={ready ? { scale: 1, borderColor: "var(--color-primary)" } : {}}
@@ -201,23 +205,23 @@ export function Hero({ ready }: { ready: boolean }) {
         <div aria-hidden="true" className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[24%]" />
 
         {/* center content */}
-        <div className="relative z-10 flex flex-col items-center px-6 pt-12 text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={ready ? { opacity: 1 } : {}}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="max-w-xl text-xs uppercase leading-relaxed text-muted-foreground md:text-sm"
-          >
-            I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
-          </motion.p>
-          <div className="mx-auto mt-3 w-fit">
+        <div className="relative z-10 flex flex-col items-center px-6 pt-20 text-center md:pt-24">
+          <div className="mx-auto w-fit">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.35 }}
-              className="display-title text-2xl tracking-widest md:text-4xl"
+              className="display-title pl-[0.1em] text-2xl tracking-widest md:text-4xl"
             >
               Yash Shende
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={ready ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8, delay: 1 }}
+              className="hud mt-2 whitespace-nowrap pl-[0.2em] text-[10px] tracking-[0.2em] text-muted-foreground md:text-xs"
+            >
+              B.Tech, IIT Bombay <span className="mx-2 text-primary">/</span> Minor in AI &amp; Data Science
             </motion.p>
             <h1 className="hero-title mt-2 whitespace-nowrap text-[18vw] text-primary lg:text-[9.5vw]">
               <span className="block lg:inline">Software</span>{" "}
@@ -235,8 +239,32 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <div className="pointer-events-none absolute inset-x-5 bottom-5 z-30 hidden items-end justify-between gap-4 lg:flex">
           <SystemStatusBadge />
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={ready ? { opacity: 1 } : {}}
+            transition={{ duration: 1, delay: 1.4 }}
+            className="max-w-[260px] text-right text-sm leading-snug text-muted-foreground"
+          >
+            I build <span className="text-foreground">low-latency backends</span> and{" "}
+            <span className="text-foreground">multi-agent AI systems</span>.
+          </motion.p>
         </div>
       </motion.div>
+
+      {/* proof strip: the numbers a recruiter scans for */}
+      <motion.dl
+        initial={{ opacity: 0, y: 24 }}
+        animate={ready ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.9, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4"
+      >
+        {STATS.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse justify-end gap-1 rounded-[24px] border border-border bg-card px-6 py-5">
+            <dt className="hud text-[10px] text-muted-foreground">{s.label}</dt>
+            <dd className="display-title text-4xl text-primary md:text-5xl">{s.value}</dd>
+          </div>
+        ))}
+      </motion.dl>
     </section>
   );
 }

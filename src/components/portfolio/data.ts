@@ -1,9 +1,10 @@
 export const EMAIL = "yashshende296@gmail.com";
+export const RESUME = "/Resume_Yash_Shende.pdf";
 
 export const LINKS = [
   { label: "GITHUB", href: "https://github.com/melon771" },
   { label: "LEETCODE", href: "https://leetcode.com/u/melon771" },
-  { label: "LINKEDIN", href: "https://www.linkedin.com/search/results/all/?keywords=Yash%20Shende" },
+  { label: "LINKEDIN", href: "https://www.linkedin.com/in/yash-shende-409586323/" },
 ];
 
 export type Project = {
@@ -14,7 +15,8 @@ export type Project = {
   short: string;
   summary: string;
   tags: string[];
-  href: string;
+  href?: string;
+  featured?: boolean;
   problem: string;
   approach: string[];
   impact: { value: string; label: string }[];
@@ -23,14 +25,15 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "forexguard",
+    featured: true,
     title: "ForexGuard",
     role: "Real-Time Trader Anomaly Engine",
     date: "Mar 2026",
-    short: "Real-time anomaly engine scoring 50K+ forex events with an explainable ML ensemble.",
+    short: "Spots suspicious traders in real time across 50K+ events, and explains every alert.",
     summary:
       "Real-time anomaly pipeline processing 50K+ forex events via RabbitMQ across 34 behavioral features, using an Isolation Forest + LSTM Autoencoder ensemble, SHAP explainability (FastAPI), PostgreSQL alerts, and a Gemini-powered Gradio demo.",
     tags: ["RabbitMQ", "PyTorch", "FastAPI", "PostgreSQL", "SHAP"],
-    href: "https://github.com/melon771",
+    href: "https://github.com/melon771/Forex_Fraud_detection",
     problem:
       "Suspicious trader behaviour hides inside high-volume event streams, and flagging it needs to be both fast and explainable to a compliance reviewer.",
     approach: [
@@ -47,14 +50,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "agentic-autoflows",
+    featured: true,
     title: "Agentic AI Autoflows",
     role: "YouTube RAG Assistant",
     date: "Dec 2025 – Jan 2026",
-    short: "Multi-agent RAG assistant that summarises YouTube videos and auto-generates quizzes.",
+    short: "Turns any YouTube video into an accurate summary and a quiz to test yourself.",
     summary:
       "LangGraph & Google ADK multi-agent RAG pipeline generating 95%-accurate video summaries and interactive auto-quizzes alongside an embedded player.",
     tags: ["LangGraph", "Google ADK", "RAG", "Python"],
-    href: "https://github.com/melon771",
+    href: "https://github.com/melon771/YT_AI_ASSISTANT",
     problem: "Long videos are hard to study from — learners need accurate summaries and a way to test themselves without leaving the player.",
     approach: [
       "Orchestrated specialised agents with LangGraph and Google ADK for retrieval, summarisation and quiz generation.",
@@ -68,45 +72,48 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "pixels-from-noise",
-    title: "Pixels From Noise",
-    role: "Face Generation GAN",
-    date: "Seasons of Code, IITB • May – Jul 2025",
-    short: "DCGAN & StyleGAN trained on 200K+ faces, reaching an FID of 20.",
+    slug: "rl-arena",
+    featured: true,
+    title: "RL-Arena",
+    role: "Multiplayer Game + RL Agent",
+    date: "Seasons of Code, IITB • May – Jul 2026",
+    short: "A territory-capture multiplayer game, and a PPO agent that learned to play it.",
     summary:
-      "DCGAN & StyleGAN pipeline trained on 200K+ CelebA images with progressive growing and gradient penalty, achieving an FID score of 20.",
-    tags: ["PyTorch", "StyleGAN", "DCGAN", "CelebA"],
-    href: "https://github.com/melon771",
-    problem: "Generating realistic faces from random noise while keeping GAN training stable.",
+      "A Paper.io-style multiplayer game built in Pygame, wrapped as a custom Gymnasium environment and used to train a PPO agent for territory control.",
+    tags: ["Pygame", "Gymnasium", "PPO", "Python"],
+    href: "https://github.com/melon771/Reinforcement-Learning",
+    problem: "Teaching an agent to balance risk and reward: grab more territory without getting cut off.",
     approach: [
-      "Implemented a DCGAN baseline, then a StyleGAN pipeline in PyTorch.",
-      "Trained on 200K+ CelebA images with progressive growing.",
-      "Added gradient penalty to stabilise adversarial training.",
+      "Built the game from scratch: movement, trails, collisions and eliminations.",
+      "Used flood fill to capture enclosed regions as owned territory.",
+      "Wrapped it as a Gymnasium environment and trained a PPO agent with Stable-Baselines3.",
     ],
     impact: [
-      { value: "200K+", label: "training images" },
-      { value: "20", label: "FID score" },
-      { value: "2", label: "GAN architectures" },
+      { value: "PPO", label: "trained agent" },
+      { value: "Custom", label: "Gym environment" },
+      { value: "Multi", label: "player game" },
     ],
   },
   {
-    slug: "inmobi",
-    title: "InMobi",
-    role: "Incoming SDE Intern",
-    date: "Bangalore • Summer 2028",
-    short: "Incoming SDE intern on high-scale, low-latency backend systems.",
-    summary: "Incoming Software Development Engineer Intern building high-scale, low-latency backend and platform systems.",
-    tags: ["Backend", "Distributed Systems", "Low Latency"],
-    href: "https://www.inmobi.com",
-    problem: "Ad-tech platforms must serve enormous request volumes with tight latency budgets.",
+    slug: "rl-stock-trading",
+    featured: true,
+    title: "RL Stock Trader",
+    role: "Deep RL Trading Agent",
+    date: "SoS, IITB • May – Jul 2026",
+    short: "DQN & DDPG agents that beat buy-and-hold with an 18.6% return.",
+    summary:
+      "Deep reinforcement learning trading agents (DQN & DDPG) that reached an 18.6% return with a 1.42 Sharpe ratio, outperforming classic baselines.",
+    tags: ["DQN", "DDPG", "PyTorch", "Backtesting"],
+    problem: "Rule-based strategies chase returns but ignore risk. Could an agent learn to trade for both?",
     approach: [
-      "Joining as a Software Development Engineer Intern in Bangalore for Summer 2028.",
-      "Focus area: high-scale, low-latency backend and platform systems.",
+      "Trained DQN and DDPG agents on price, RSI and MACD signals.",
+      "Tuned with grid search and validated through backtesting.",
+      "Compared against buy-and-hold and moving-average crossover.",
     ],
     impact: [
-      { value: "SDE", label: "intern role" },
-      { value: "2028", label: "summer" },
-      { value: "BLR", label: "location" },
+      { value: "18.6%", label: "return" },
+      { value: "1.42", label: "Sharpe ratio" },
+      { value: "12.6%", label: "max drawdown" },
     ],
   },
   {
@@ -114,11 +121,10 @@ export const PROJECTS: Project[] = [
     title: "Info Me",
     role: "AI Research Intern",
     date: "Jan – Feb 2026",
-    short: "Optimised recommendation pipelines and built a multilingual AI persona voice pipeline.",
+    short: "Sharpened production recommendations and gave the product 5+ lifelike AI voices.",
     summary:
       "Optimized production recommendation pipelines (MongoDB, FastAPI) and engineered a multilingual synthetic persona voice pipeline (5+ AI personas) using Google Journey & Neural2 TTS.",
     tags: ["MongoDB", "FastAPI", "TTS", "Recommenders"],
-    href: "https://github.com/melon771",
     problem: "Production recommendations needed to be faster, and the product needed natural-sounding multilingual AI voices.",
     approach: [
       "Optimised production recommendation pipelines built on MongoDB and FastAPI.",
@@ -132,6 +138,72 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "pixels-from-noise",
+    title: "Pixels From Noise",
+    role: "Face Generation GAN",
+    date: "Seasons of Code, IITB • May – Jul 2025",
+    short: "DCGAN & StyleGAN trained on 200K+ faces, reaching an FID of 20.",
+    summary:
+      "DCGAN & StyleGAN pipeline trained on 200K+ CelebA images with progressive growing and gradient penalty, achieving an FID score of 20.",
+    tags: ["PyTorch", "StyleGAN", "DCGAN", "CelebA"],
+    href: "https://github.com/melon771/Deep_Convolutional_GAN-using-CELEB-A-Dataset",
+    problem: "Generating realistic faces from random noise while keeping GAN training stable.",
+    approach: [
+      "Implemented a DCGAN baseline, then a StyleGAN pipeline in PyTorch.",
+      "Trained on 200K+ CelebA images with progressive growing.",
+      "Added gradient penalty to stabilise adversarial training.",
+    ],
+    impact: [
+      { value: "200K+", label: "training images" },
+      { value: "20", label: "FID score" },
+      { value: "2", label: "GAN architectures" },
+    ],
+  },
+  {
+    slug: "neural-translation",
+    title: "Neural Translation",
+    role: "English to French Transformer",
+    date: "Analytics Club, IITB • Jul – Nov 2025",
+    short: "A Transformer that translates English to French, built on a deep dive from RNNs to attention.",
+    summary:
+      "Studied sequence models from RNNs and LSTMs through to Transformers, then fine-tuned a Seq2Seq Transformer on Opus100 for English to French translation.",
+    tags: ["Transformers", "Hugging Face", "RNN / LSTM", "PyTorch"],
+    href: "https://github.com/melon771/NLP-ANALYTICS-CLUB",
+    problem: "Translation needs a model that understands context across a whole sentence, not word by word.",
+    approach: [
+      "Studied RNN and LSTM architectures in depth to understand where they fall short on long sequences.",
+      "Prepared text with Transformer-based tokenization for sequence-to-sequence training.",
+      "Fine-tuned a Seq2Seq Transformer on the Opus100 dataset with Hugging Face.",
+    ],
+    impact: [
+      { value: "EN–FR", label: "translation" },
+      { value: "Opus100", label: "training dataset" },
+      { value: "RNN to", label: "Transformer deep dive" },
+    ],
+  },
+  {
+    slug: "segmentation-benchmark",
+    title: "Vision Benchmark",
+    role: "U-Net vs SAM Segmentation",
+    date: "Analytics Club, IITB • Jul – Nov 2025",
+    short: "A head-to-head test of U-Net and SAM on image segmentation: accuracy, speed and transfer.",
+    summary:
+      "A computer vision benchmarking pipeline comparing U-Net and SAM on PASCAL VOC 2012 by mIoU, precision-recall and inference speed, including zero-shot and domain-transfer tests.",
+    tags: ["OpenCV", "U-Net", "SAM", "PyTorch"],
+    href: "https://github.com/melon771/open_CV-Analytics-CLUb",
+    problem: "Is a trained specialist model better than a general zero-shot one? It depends on what you measure.",
+    approach: [
+      "Covered classification, detection and segmentation with CNN-based models.",
+      "Trained U-Net and ran SAM zero-shot on PASCAL VOC 2012.",
+      "Compared them on mIoU, precision-recall, inference speed and domain transfer.",
+    ],
+    impact: [
+      { value: "2", label: "models compared" },
+      { value: "mIoU", label: "plus speed & PR" },
+      { value: "VOC", label: "PASCAL 2012" },
+    ],
+  },
+  {
     slug: "iitb-placement-cell",
     title: "IIT Bombay Placement Cell",
     role: "Institute Internship Coordinator",
@@ -140,7 +212,6 @@ export const PROJECTS: Project[] = [
     summary:
       "Selected in a team of 24 from 250+ applicants; partnering with 250+ companies and 50+ universities to drive an 18% YoY internship increase for 2,900+ students and co-leading Freshmen Orientation for 1,600+ students.",
     tags: ["Leadership", "Outreach", "Operations"],
-    href: "https://www.iitb.ac.in",
     problem: "Thousands of students need internship opportunities across industry and academia every year.",
     approach: [
       "Selected in a team of 24 from 250+ applicants.",

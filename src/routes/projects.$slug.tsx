@@ -105,9 +105,13 @@ function ProjectPage() {
         </section>
 
         <div className="flex flex-col gap-4 border-t border-border py-16 md:flex-row md:items-center md:justify-between">
-          <a href={p.href} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform hover:scale-105">
-            VISIT LINK ↗
-          </a>
+          {p.href ? (
+            <a href={p.href} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform hover:scale-105">
+              VIEW CODE ON GITHUB ↗
+            </a>
+          ) : (
+            <span />
+          )}
           <Link to="/projects/$slug" params={{ slug: next.slug }} className="group text-right">
             <span className="hud text-xs text-muted-foreground">NEXT PROJECT →</span>
             <span className="display-title block text-4xl transition-colors group-hover:text-primary md:text-6xl">{next.title}</span>

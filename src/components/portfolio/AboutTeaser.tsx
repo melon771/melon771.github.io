@@ -36,7 +36,7 @@ export function AboutTeaser() {
               I'm Yash Shende, a software & AI developer combining <span className="text-primary">algorithmic precision</span> with scalable system architecture.
             </p>
             <p className="mt-6 max-w-md text-muted-foreground">
-              IIT Bombay junior building agentic AI systems and low-latency backends — incoming SDE intern at InMobi.
+              IIT Bombay junior building agentic AI systems and low-latency backends — incoming SDE intern at InMobi (Summer 2027).
             </p>
             <Link
               to="/about"
