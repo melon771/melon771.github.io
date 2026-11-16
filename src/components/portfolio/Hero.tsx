@@ -210,10 +210,7 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             I engineer low-latency backends and multi-agent AI systems that are as scalable as they are impactful.
           </motion.p>
-          <div className="relative mx-auto mt-3 w-fit px-8 py-5 md:px-12">
-            {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
-              <span key={c} className={`absolute h-8 w-8 rounded-sm border-foreground ${c}`} />
-            ))}
+          <div className="mx-auto mt-3 w-fit">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
