@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { EMAIL, LINKS, RESUME } from "./data";
 
-export function Footer() {
+export function Footer({ compact = false }: { compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   const copy = () => {
     navigator.clipboard.writeText(EMAIL);
@@ -27,8 +28,9 @@ export function Footer() {
   }, [mx, my]);
 
   return (
-    <footer id="contact" className="relative bg-background">
-      <div className="checker h-4" />
+    <footer id={compact ? undefined : "contact"} className={`relative bg-background ${compact ? "border-t border-border" : ""}`}>
+      {!compact && <div className="checker h-4" />}
+      {!compact && (
       <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-20 text-center">
         <p className="display-title text-xl tracking-widest md:text-2xl">Have something for me?</p>
         <div className="relative mt-10">
@@ -43,7 +45,7 @@ export function Footer() {
             className="display-title absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border-2 border-foreground bg-background py-1.5 pl-6 pr-1.5 text-xl md:text-3xl"
           >
             EMAIL ME
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14">→</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground md:h-14 md:w-14"><ArrowRight className="h-5 w-5 md:h-7 md:w-7" strokeWidth={2.5} /></span>
           </motion.a>
         </div>
         <nav className="hud relative z-10 mt-8 flex flex-wrap justify-center gap-4 text-xs">
@@ -61,6 +63,8 @@ export function Footer() {
           </Link>
         </nav>
       </div>
+      )}
+      {!compact && (
       <div className="grid border-y border-border md:grid-cols-[1fr_1.4fr]">
         <p className="hud p-6 text-xs text-muted-foreground md:p-8">
           Got a hard systems or AI problem? Let's connect and engineer something extraordinary together.
@@ -74,6 +78,7 @@ export function Footer() {
           </button>
         </div>
       </div>
+      )}
       <div className="flex flex-col items-center justify-between gap-4 px-6 py-6 md:flex-row">
         <span className="display-title text-lg">Yash <span className="text-primary">Shende</span></span>
         <nav className="flex flex-wrap gap-2">
@@ -82,8 +87,8 @@ export function Footer() {
               {l.label}
             </a>
           ))}
-          <a href={RESUME} target="_blank" rel="noreferrer" className="hud rounded-full bg-primary px-4 py-1.5 text-[11px] text-primary-foreground transition-transform hover:scale-105">
-            RESUME ↓
+          <a href={RESUME} target="_blank" rel="noreferrer" className="hud inline-flex items-center gap-1 rounded-full bg-primary px-4 py-1.5 text-[11px] text-primary-foreground transition-transform hover:scale-105">
+            RESUME <ArrowDown className="h-3 w-3" strokeWidth={2.5} />
           </a>
         </nav>
         <span className="hud text-[10px] text-muted-foreground">Crafted by <span className="text-primary">YASH SHENDE</span></span>

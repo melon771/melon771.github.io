@@ -1,6 +1,8 @@
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { DagArt, MeshArt, ServerArt } from "./Art";
+import { ArrowRight } from "lucide-react";
+import iitbLogo from "@/assets/iitb-logo.png";
 
 function TreeArt() {
   const nodes: [number, number][] = [[50,14],[28,42],[72,42],[16,72],[40,72],[60,72],[84,72]];
@@ -14,16 +16,58 @@ function TreeArt() {
 }
 
 const CARDS = [
-  { tag: "C++ & Problem Solving", title: "Data Structures & Algorithms", copy: "Graphs, dynamic programming, trees and greedy algorithms, sharpened through 350+ LeetCode problems.", Art: TreeArt },
+  { tag: "C++ & Problem Solving", title: "Data Structures & Algorithms", copy: "Graphs, dynamic programming, trees and greedy algorithms, sharpened through steady LeetCode practice.", Art: TreeArt, stat: { v: "350+", l: "LeetCode problems solved" } },
   { tag: "Low-Latency SDE", title: "Backend & Distributed Systems", copy: "Building real-time event pipelines and backend services with FastAPI, RabbitMQ and PostgreSQL.", Art: ServerArt },
   { tag: "Agentic AI & RAG", title: "Multi-Agent & LLM Systems", copy: "Building RAG pipelines with LangGraph and designing multi-agent systems with Google ADK.", Art: DagArt },
   { tag: "GANs & Ensembles", title: "Deep Learning & Vision", copy: "Training GANs, LSTM autoencoders and Transformers in PyTorch, with SHAP for explainability.", Art: MeshArt },
 ];
 
-const OTHER = [
-  { n: "01", t: "Real-Time Anomaly & Risk Engines", d: "Feature engineering on 50K+ streaming events." },
-  { n: "02", t: "Synthetic Voice & Conversational AI", d: "Multilingual voice personas with Google Neural2 TTS." },
-  { n: "03", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator, IIT Bombay." },
+// Line-art mentorship emblem in the style of an institute seal: tick ring, curved
+// title, a mentor pointing a mentee toward a star above an open book, and a ribbon.
+// Stroked in currentColor so it reads like the IIT Bombay watermark beside it.
+function MentorArt() {
+  const ticks = Array.from({ length: 36 }, (_, i) => (i / 36) * Math.PI * 2);
+  const mono = { fontFamily: "JetBrains Mono, monospace", fontWeight: 700 } as const;
+  return (
+    <svg viewBox="0 0 200 200" className="h-full w-full text-white" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+      <defs>
+        <path id="mentor-arc" d="M 24 100 A 76 76 0 0 1 176 100" />
+      </defs>
+      {/* outer seal */}
+      <circle cx="100" cy="100" r="94" strokeWidth="3" />
+      {ticks.map((a, i) => (
+        <line key={i} x1={100 + Math.cos(a) * 88} y1={100 + Math.sin(a) * 88} x2={100 + Math.cos(a) * (i % 3 ? 85 : 81)} y2={100 + Math.sin(a) * (i % 3 ? 85 : 81)} strokeWidth="1.5" />
+      ))}
+      <circle cx="100" cy="100" r="64" strokeWidth="2" />
+      <text fill="currentColor" stroke="none" fontSize="11" letterSpacing="2.4" style={mono}>
+        <textPath href="#mentor-arc" startOffset="50%" textAnchor="middle">STUDENT MENTORSHIP</textPath>
+      </text>
+      {/* star the mentor points toward, with a dashed growth path from the mentee */}
+      <path d="M134 50 l3.2 7.4 8 .7 -6 5.3 1.8 7.9 -7 -4.2 -7 4.2 1.8 -7.9 -6 -5.3 8 -.7z" strokeWidth="2" />
+      <path d="M124 82 Q132 72 132 70" strokeWidth="1.5" strokeDasharray="2 4" />
+      {/* mentor */}
+      <circle cx="82" cy="72" r="11" strokeWidth="2.5" />
+      <path d="M62 122 Q62 90 82 90 Q96 90 100 104" strokeWidth="2.5" />
+      <path d="M96 98 L124 66" strokeWidth="2.5" />
+      {/* mentee */}
+      <circle cx="122" cy="94" r="8" strokeWidth="2.5" />
+      <path d="M108 122 Q108 106 122 106 Q136 106 136 122" strokeWidth="2.5" />
+      {/* open book */}
+      <path d="M58 128 Q79 120 100 128 Q121 120 142 128 L142 142 Q121 134 100 142 Q79 134 58 142 Z" strokeWidth="2.5" />
+      <path d="M100 128 L100 142" strokeWidth="2" />
+      <path d="M66 131 Q80 126 93 131 M107 131 Q120 126 134 131" strokeWidth="1.2" />
+      {/* ribbon */}
+      <path d="M40 158 L56 152 L144 152 L160 158 L152 166 L160 174 L140 168 L60 168 L40 174 L48 166 Z" strokeWidth="2.5" />
+      <text x="100" y="164" fill="currentColor" stroke="none" fontSize="8.5" letterSpacing="1.8" textAnchor="middle" style={mono}>LEARN · GUIDE · GROW</text>
+    </svg>
+  );
+}
+
+const OTHER: { n: string; t: string; d: string; s?: { v: string; l: string }; badge?: "iitb" | "mentor" }[] = [
+  { n: "01", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator, IIT Bombay.", s: { v: "18%", l: "YoY internship growth" }, badge: "iitb" },
+  { n: "02", t: "Student Mentorship", d: "Mentoring juniors at IIT Bombay.", s: { v: "40+", l: "Students mentored" }, badge: "mentor" },
+  { n: "03", t: "Real-Time Anomaly & Risk Engines", d: "Feature engineering on 50K+ streaming events." },
+  { n: "04", t: "Synthetic Voice & Conversational AI", d: "Multilingual voice personas with Google Neural2 TTS." },
 ];
 
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
@@ -117,10 +161,16 @@ function FanCard({ i, progress, raw }: { i: number; progress: MotionValue<number
       <span className="hud self-start rounded-full border border-border px-3 py-1 text-[10px] text-primary">0{i + 1} // {c.tag}</span>
       <h3 className="display-title mt-3 text-4xl">{c.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{c.copy}</p>
+      {"stat" in c && c.stat && (
+        <p className="mt-4 flex items-end gap-2">
+          <span className="display-title text-4xl leading-none text-primary">{c.stat.v}</span>
+          <span className="hud pb-0.5 text-[9px] text-muted-foreground">{c.stat.l}</span>
+        </p>
+      )}
       <div className="relative mt-auto h-36 rounded-2xl bg-primary/10 p-2">
         <c.Art />
         <a href="#projects" className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full border border-foreground bg-background py-0.5 pl-3 pr-0.5 text-xs font-semibold">
-          VIEW <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
+          VIEW <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"><ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} /></span>
         </a>
       </div>
     </motion.div>
@@ -137,33 +187,6 @@ export function Expertise() {
   // so the hand-off to the black section below has no visible seam.
   // Spread over ~150vh of scroll with a soft ease-in so the colour shift is gradual.
   const dark = useTransform(raw1, [0.7, 0.95], [0, 1], { ease: (t) => t * t * t * (t * (6 * t - 15) + 10) });
-  const wave2 = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [trackTravel, setTrackTravel] = useState(0);
-  const { scrollYProgress: raw2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
-  const p2 = useSpring(raw2, { stiffness: 72, damping: 32, mass: 0.45, restDelta: 0.001 });
-  const x = useTransform(p2, [0, 1], [0, -trackTravel]);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const measureTravel = () => {
-      const viewport = track.parentElement;
-      if (!viewport) return;
-      setTrackTravel(Math.max(0, track.scrollWidth - viewport.clientWidth));
-    };
-
-    measureTravel();
-    const observer = new ResizeObserver(measureTravel);
-    observer.observe(track);
-    if (track.parentElement) observer.observe(track.parentElement);
-    window.addEventListener("resize", measureTravel);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measureTravel);
-    };
-  }, []);
 
   // Phase 1: EXPERTISE reveals letter-by-letter left→right.
   // Phase 2: it dissolves away slowly, right→left, and is fully gone by ~0.40.
@@ -194,6 +217,42 @@ export function Expertise() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+// "Beyond the core stack": horizontal card track driven by vertical scroll.
+export function BeyondCoreStack() {
+  const wave2 = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [trackTravel, setTrackTravel] = useState(0);
+  const { scrollYProgress: raw2 } = useScroll({ target: wave2, offset: ["start start", "end end"] });
+  const p2 = useSpring(raw2, { stiffness: 72, damping: 32, mass: 0.45, restDelta: 0.001 });
+  const x = useTransform(p2, [0, 1], [0, -trackTravel]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const measureTravel = () => {
+      const viewport = track.parentElement;
+      if (!viewport) return;
+      setTrackTravel(Math.max(0, track.scrollWidth - viewport.clientWidth));
+    };
+
+    measureTravel();
+    const observer = new ResizeObserver(measureTravel);
+    observer.observe(track);
+    if (track.parentElement) observer.observe(track.parentElement);
+    window.addEventListener("resize", measureTravel);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measureTravel);
+    };
+  }, []);
+
+  return (
+    <section id="beyond">
       <div ref={wave2} className="relative h-[250vh] bg-background">
         <div className="radar-grid sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
           <p className="hud px-8 text-xs md:px-16"><span className="text-primary">OTHER AREAS</span> ✦ OF EXPERTISE</p>
@@ -202,12 +261,37 @@ export function Expertise() {
           </h3>
           <motion.div ref={trackRef} style={{ x, willChange: "transform" }} className="mt-12 flex w-max gap-6 pl-8 pr-8 will-change-transform">
             {OTHER.map((o) => (
-              <article key={o.n} className="relative h-[46vh] min-h-[320px] w-[min(420px,80vw)] shrink-0 overflow-hidden rounded-[28px] border border-border bg-card p-8">
-                <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[24px] border-primary/20" />
-                <div className="absolute -right-4 -top-4 h-28 w-28 animate-spin-slow rounded-full border-2 border-dashed border-primary" />
-                <p className="hud text-sm text-primary">{o.n} //</p>
-                <h4 className="display-title mt-20 text-4xl">{o.t}</h4>
-                <p className="mt-4 text-muted-foreground">{o.d}</p>
+              <article key={o.n} className="relative flex h-[46vh] min-h-[320px] w-[min(420px,80vw)] shrink-0 flex-col overflow-hidden rounded-[28px] border border-border bg-card p-8">
+                {/* Faint watermark behind the text. The logo is blue-on-white, so it is
+                    inverted and screen-blended: the white drops out, the line art shows. */}
+                {o.badge === "iitb" && (
+                  <img
+                    src={iitbLogo}
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute -right-6 -top-6 h-[52%] w-auto opacity-[0.16] mix-blend-screen [filter:grayscale(1)_invert(1)]"
+                  />
+                )}
+                {o.badge === "mentor" && (
+                  <div aria-hidden className="pointer-events-none absolute -right-6 -top-6 aspect-square h-[52%] opacity-[0.16]">
+                    <MentorArt />
+                  </div>
+                )}
+                {!o.badge && (
+                  <>
+                    <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[24px] border-primary/20" />
+                    <div className="absolute -right-4 -top-4 h-28 w-28 animate-spin-slow rounded-full border-2 border-dashed border-primary" />
+                  </>
+                )}
+                <p className="hud relative text-sm text-primary">{o.n} //</p>
+                <h4 className="display-title relative mt-20 text-4xl">{o.t}</h4>
+                <p className="relative mt-4 text-muted-foreground">{o.d}</p>
+                {o.s && (
+                  <div className="relative mt-auto flex items-end gap-3 pt-6">
+                    <span className="display-title text-6xl leading-none text-primary">{o.s.v}</span>
+                    <span className="hud pb-1 text-[10px] text-muted-foreground">{o.s.l}</span>
+                  </div>
+                )}
               </article>
             ))}
           </motion.div>

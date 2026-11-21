@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { PROJECTS } from "./data";
 import { ProjectVisual } from "./ProjectVisual";
+import { ArrowUpRight } from "lucide-react";
 
 const THEMES = [
   { card: "bg-card text-foreground", sub: "text-muted-foreground", tag: "border-border" },
@@ -44,19 +45,20 @@ function Marquee() {
 }
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
-const MORE = PROJECTS.filter((p) => !p.featured);
+const INTERNSHIPS = PROJECTS.filter((p) => !p.featured && p.internship);
+const MORE = PROJECTS.filter((p) => !p.featured && !p.internship);
 
-function MoreWork() {
+function WorkGrid({ items, lead, accent, note }: { items: typeof PROJECTS; lead: string; accent: string; note: string }) {
   return (
     <div className="mx-auto mt-16 max-w-7xl px-3 md:px-8">
       <div className="flex items-end justify-between gap-4 border-b border-border pb-6">
         <h3 className="display-title text-5xl md:text-7xl">
-          More <span className="text-primary">work</span>
+          {lead} <span className="text-primary">{accent}</span>
         </h3>
-        <p className="hud text-xs text-muted-foreground">{MORE.length} more · experience & builds</p>
+        <p className="hud text-xs text-muted-foreground">{note}</p>
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {MORE.map((p, i) => (
+        {items.map((p, i) => (
           <motion.article
             key={p.slug}
             initial={{ y: 40, opacity: 0 }}
@@ -71,7 +73,7 @@ function MoreWork() {
             </div>
             <div className="flex items-start justify-between gap-3">
               <p className="hud text-[10px] text-primary">{p.role}</p>
-              <span className="text-xl text-primary transition-transform group-hover:rotate-45">↗</span>
+              <span className="text-primary transition-transform group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" strokeWidth={2.5} /></span>
             </div>
             <h4 className="display-title mt-4 text-3xl md:text-4xl">{p.title}</h4>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.short}</p>
@@ -80,8 +82,8 @@ function MoreWork() {
                 <span key={tg} className="hud rounded-full border border-border px-3 py-1 text-[10px]">{tg}</span>
               ))}
               {p.href && (
-                <a href={p.href} target="_blank" rel="noreferrer" className="hud relative z-20 ml-auto text-[10px] text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
-                  CODE ↗
+                <a href={p.href} target="_blank" rel="noreferrer" className="hud relative z-20 ml-auto inline-flex items-center gap-1 text-[10px] text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+                  CODE <ArrowUpRight className="h-3 w-3" strokeWidth={2.5} />
                 </a>
               )}
             </div>
@@ -117,7 +119,7 @@ export function Projects() {
                 <span
                   className="pointer-events-none absolute right-6 top-6 z-20 flex items-center gap-1 rounded-full border border-current bg-background py-1 pl-4 pr-1 text-sm font-semibold text-foreground"
                 >
-                  READ MORE <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-45">↗</span>
+                  READ MORE <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-45"><ArrowUpRight className="h-4 w-4" strokeWidth={2.5} /></span>
                 </span>
                 <div className="flex flex-col">
                   <div className="flex items-start gap-3">
@@ -140,7 +142,8 @@ export function Projects() {
           );
         })}
       </div>
-      <MoreWork />
+      <WorkGrid items={INTERNSHIPS} lead="Professional" accent="experience" note={`${INTERNSHIPS.length} roles · research & industry`} />
+      <WorkGrid items={MORE} lead="More" accent="work" note={`${MORE.length} more · experience & builds`} />
     </section>
   );
 }

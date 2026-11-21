@@ -1,15 +1,8 @@
-import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { TensorCore } from "./TensorCore";
 
 const TICKS = Array.from({ length: 12 }, (_, i) => i - 7);
-
-const STATS = [
-  { value: "99.58", label: "JEE Main percentile" },
-  { value: "350+", label: "LeetCode problems solved" },
-  { value: "40+", label: "Students mentored" },
-  { value: "18%", label: "YoY internship growth" },
-];
 
 function InteractiveDotGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -160,7 +153,10 @@ function Echo({ text, ready }: { text: string; ready: boolean }) {
 export function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const rulerX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+  // Ruler slides left as you scroll; the spring smooths out mouse-wheel steps.
+  const rulerRaw = useTransform(scrollYProgress, [0, 0.6], [0, -30]);
+  const rulerSpring = useSpring(rulerRaw, { stiffness: 90, damping: 22, mass: 0.5 });
+  const rulerX = useTransform(rulerSpring, (v) => `${v}%`);
   // After the frame zooms to full size, the core rises from below and settles
   // overlapping the bottom of the title (matches the reference recording).
   const land = useMotionValue(0);
@@ -251,20 +247,6 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
       </motion.div>
 
-      {/* proof strip: the numbers a recruiter scans for */}
-      <motion.dl
-        initial={{ opacity: 0, y: 24 }}
-        animate={ready ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.9, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4"
-      >
-        {STATS.map((s) => (
-          <div key={s.label} className="flex flex-col-reverse justify-end gap-1 rounded-[24px] border border-border bg-card px-6 py-5">
-            <dt className="hud text-[10px] text-muted-foreground">{s.label}</dt>
-            <dd className="display-title text-4xl text-primary md:text-5xl">{s.value}</dd>
-          </div>
-        ))}
-      </motion.dl>
     </section>
   );
 }

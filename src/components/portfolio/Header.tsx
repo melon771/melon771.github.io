@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useWipe } from "@/components/StripWipe";
 import { RESUME } from "./data";
 
@@ -21,8 +22,12 @@ export function Header() {
           Menu
           <span className={`text-2xl text-primary transition-transform duration-500 ${open ? "rotate-45" : "group-hover:rotate-90"}`}>+</span>
         </button>
-        <span className="hud hidden items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[11px] backdrop-blur md:flex">
-          <span className="h-2 w-2 rounded-full bg-primary" /> INCOMING SDE INTERN @ INMOBI <span className="text-primary">• SUMMER 2027</span>
+        <span className="hud hidden items-baseline gap-4 text-[10px] tracking-[0.12em] text-foreground/75 md:flex">
+          <span>
+            INCOMING SDE INTERN @{" "}
+            <span className="text-foreground underline decoration-primary decoration-2 underline-offset-[5px]">INMOBI</span>
+          </span>
+          <span className="text-primary">SUMMER 2027</span>
         </span>
       </div>
       <Link to="/" hash="" aria-label="Home" className="absolute left-1/2 -translate-x-1/2">
@@ -40,7 +45,7 @@ export function Header() {
           className="flex items-center gap-1 rounded-full bg-primary py-1 pl-4 pr-1 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
         >
           RESUME
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-primary">↓</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-primary"><ArrowDown className="h-4 w-4" strokeWidth={2.5} /></span>
         </a>
         <Link
           to="/"
@@ -49,7 +54,7 @@ export function Header() {
           className="hidden items-center gap-1 rounded-full border border-border bg-background/70 py-1 pl-4 pr-1 text-sm font-semibold backdrop-blur sm:flex"
         >
           CONTACT
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">→</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground"><ArrowRight className="h-4 w-4" strokeWidth={2.5} /></span>
         </Link>
       </div>
       <AnimatePresence>

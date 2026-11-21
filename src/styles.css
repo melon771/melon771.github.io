@@ -122,6 +122,8 @@
 }
 
 html { scroll-behavior: smooth; }
+/* CursorDot replaces the native cursor on mouse/trackpad devices. */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 body { font-family: var(--font-sans); overflow-x: hidden; }
 
 @utility dot-grid {

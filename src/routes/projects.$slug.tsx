@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { PROJECTS } from "@/components/portfolio/data";
 import { Footer } from "@/components/portfolio/Footer";
 import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -43,7 +44,7 @@ function ProjectPage() {
     <main className="dot-grid">
       <div className="px-6 pt-8 md:px-16">
         <Link to="/" hash="projects" className="hud inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2 text-xs text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-          ← BACK TO PROJECTS
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2.5} /> BACK TO PROJECTS
         </Link>
 
         <div className="mt-14 flex items-start gap-4">
@@ -112,18 +113,18 @@ function ProjectPage() {
         <div className="flex flex-col gap-4 border-t border-border py-16 md:flex-row md:items-center md:justify-between">
           {p.href ? (
             <a href={p.href} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform hover:scale-105">
-              VIEW CODE ON GITHUB ↗
+              VIEW CODE ON GITHUB <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
             </a>
           ) : (
             <span />
           )}
           <Link to="/projects/$slug" params={{ slug: next.slug }} className="group text-right">
-            <span className="hud text-xs text-muted-foreground">NEXT PROJECT →</span>
+            <span className="hud inline-flex items-center gap-1 text-xs text-muted-foreground">NEXT PROJECT <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} /></span>
             <span className="display-title block text-4xl transition-colors group-hover:text-primary md:text-6xl">{next.title}</span>
           </Link>
         </div>
       </div>
-      <Footer />
+      <Footer compact />
     </main>
   );
 }

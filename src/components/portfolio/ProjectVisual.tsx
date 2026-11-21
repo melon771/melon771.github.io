@@ -289,6 +289,40 @@ function Placement() {
   );
 }
 
+// Two robots exchanging messages; one sees a target through its camera cone.
+function Research() {
+  const robot = (x: number, y: number, lit: boolean) => (
+    <g transform={`translate(${x} ${y})`}>
+      <line x1="0" y1="-30" x2="0" y2="-42" stroke={lit ? P : LINE} strokeWidth="2" />
+      <circle cx="0" cy="-45" r="4" fill={lit ? P : CARD} stroke={lit ? P : LINE} strokeWidth="2" />
+      <rect x="-26" y="-30" width="52" height="40" rx="10" fill={CARD} stroke={lit ? P : LINE} strokeWidth="2" />
+      <circle cx="-10" cy="-10" r="5" fill={lit ? P : FG} />
+      <circle cx="10" cy="-10" r="5" fill={lit ? P : FG} />
+      <rect x="-20" y="14" width="40" height="22" rx="6" fill={CARD} stroke={LINE} strokeWidth="2" />
+      <circle cx="-12" cy="40" r="5" fill={LINE} />
+      <circle cx="12" cy="40" r="5" fill={LINE} />
+    </g>
+  );
+  return (
+    <Frame label="Two robots exchanging messages while one tracks a target with its camera">
+      <text x="24" y="24" fill={MUTED} style={mono}>UGA · RL · ROBOT COMMUNICATION</text>
+      {/* camera cone from the left robot toward a target */}
+      <path d="M96 140 L206 196 L206 236 Z" fill={P} opacity="0.12" />
+      <rect x="196" y="204" width="22" height="22" rx="3" fill="none" stroke={P} strokeWidth="2" strokeDasharray="4 3" />
+      <text x="224" y="220" fill={MUTED} style={mono}>TARGET</text>
+      {robot(96, 130, true)}
+      {robot(304, 130, false)}
+      {/* message packets between the robots */}
+      <path d="M134 96 Q200 58 266 96" fill="none" stroke={P} strokeWidth="2" strokeDasharray="5 5" />
+      <path d="M266 116 Q200 150 134 116" fill="none" stroke={LINE} strokeWidth="2" strokeDasharray="5 5" />
+      {[[168, 80], [200, 70], [232, 80]].map(([cx, cy], i) => (
+        <rect key={i} x={cx! - 6} y={cy! - 4} width="12" height="8" rx="2" fill={P} />
+      ))}
+      <text x="200" y="52" fill={FG} style={mono} textAnchor="middle">MSG</text>
+    </Frame>
+  );
+}
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   forexguard: ForexGuard,
   "agentic-autoflows": Agentic,
@@ -299,6 +333,7 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   "neural-translation": Translation,
   "segmentation-benchmark": Segmentation,
   "iitb-placement-cell": Placement,
+  "uga-research": Research,
 };
 
 // Real screenshots win: put a file at public/projects/<slug>.<ext> and list it here.

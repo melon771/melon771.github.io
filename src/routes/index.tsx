@@ -4,7 +4,7 @@ import { Preloader } from "@/components/portfolio/Preloader";
 import { Header } from "@/components/portfolio/Header";
 import { Hero } from "@/components/portfolio/Hero";
 import { AboutTeaser } from "@/components/portfolio/AboutTeaser";
-import { Expertise } from "@/components/portfolio/Expertise";
+import { BeyondCoreStack, Expertise } from "@/components/portfolio/Expertise";
 import { Projects } from "@/components/portfolio/Projects";
 import { Toolbox } from "@/components/portfolio/Toolbox";
 import { Footer } from "@/components/portfolio/Footer";
@@ -76,8 +76,9 @@ function Index() {
       <Hero ready={ready} />
       <AboutTeaser />
       <Expertise />
-      <Toolbox />
       <Projects />
+      <Toolbox />
+      <BeyondCoreStack />
       <Footer />
     </main>
   );

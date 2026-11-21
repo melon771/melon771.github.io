@@ -3,7 +3,7 @@ export const RESUME = "/Resume_Yash_Shende.pdf";
 
 export const LINKS = [
   { label: "GITHUB", href: "https://github.com/melon771" },
-  { label: "LEETCODE", href: "https://leetcode.com/u/melon771" },
+  { label: "LEETCODE", href: "https://leetcode.com/u/melon_771/" },
   { label: "LINKEDIN", href: "https://www.linkedin.com/in/yash-shende-409586323/" },
 ];
 
@@ -17,6 +17,7 @@ export type Project = {
   tags: string[];
   href?: string;
   featured?: boolean;
+  internship?: boolean;
   problem: string;
   approach: string[];
   impact: { value: string; label: string }[];
@@ -122,6 +123,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "info-me",
+    internship: true,
     title: "Info Me",
     role: "Research Intern",
     date: "Jan – Feb 2026",
@@ -227,6 +229,20 @@ export const PROJECTS: Project[] = [
       { value: "2,900+", label: "students supported" },
       { value: "250+", label: "companies engaged" },
     ],
+  },
+  {
+    // TODO: fill in dates, work done, results and stack once confirmed.
+    slug: "uga-research",
+    internship: true,
+    title: "University of Georgia",
+    role: "Research Intern",
+    date: "TBA",
+    short: "Reinforcement learning research on how robots communicate, with computer vision in the loop.",
+    summary: "Research internship at the University of Georgia on reinforcement learning for robot-to-robot communication, using computer vision so robots can act on what they see. Full write-up coming soon.",
+    tags: ["Reinforcement Learning", "Multi-Robot", "Computer Vision"],
+    problem: "Details coming soon.",
+    approach: ["Details coming soon."],
+    impact: [],
   },
 ];
 

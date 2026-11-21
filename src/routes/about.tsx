@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { STACK } from "@/components/portfolio/data";
 import { Footer } from "@/components/portfolio/Footer";
+import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -41,7 +42,7 @@ function About() {
     <main className="dot-grid">
       <div className="px-6 pt-8 md:px-16">
         <Link to="/" className="hud inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2 text-xs text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-          ← BACK TO DASHBOARD
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2.5} /> BACK TO DASHBOARD
         </Link>
         <motion.h1
           initial={{ y: 100, opacity: 0 }}
@@ -53,6 +54,10 @@ function About() {
         </motion.h1>
         <Block n="01" title="College & Academic Journey">
           <p>Junior at <b className="text-foreground">IIT Bombay</b>, B.Tech in Chemical Engineering with a Minor in Artificial Intelligence & Data Science from the Centre for Machine Intelligence & Data Science (C-MInDS).</p>
+          <div className="!mt-8 flex items-end gap-4 border-l-2 border-primary pl-4">
+            <span className="display-title text-6xl leading-none text-primary md:text-7xl">99.58</span>
+            <span className="hud pb-1 text-xs leading-relaxed">JEE MAIN<br />PERCENTILE</span>
+          </div>
         </Block>
         <Block n="02" title="Current Work & Incoming Role">
           <p>Incoming <b className="text-foreground">SDE Intern at InMobi</b>, Bangalore (Summer 2027).</p>

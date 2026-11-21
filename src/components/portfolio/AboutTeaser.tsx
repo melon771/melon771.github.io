@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { CircuitCard } from "./Art";
 // Local copy: the Lovable asset URL (/__l5e/...) only resolves on Lovable hosting.
 import yMonogramUrl from "@/assets/y-monogram.png";
+import { ArrowRight } from "lucide-react";
 const yMonogram = { url: yMonogramUrl };
 
 export function AboutTeaser() {
@@ -45,7 +46,7 @@ export function AboutTeaser() {
               className="group mt-10 inline-flex items-center gap-3 rounded-full border border-foreground/30 px-7 py-4 text-sm font-bold transition-colors hover:border-primary"
             >
               ABOUT
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1">→</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4" strokeWidth={2.5} /></span>
             </Link>
           </div>
           <div className="relative order-1 mx-auto aspect-square w-full max-w-sm md:order-2">
