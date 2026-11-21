@@ -63,11 +63,45 @@ function MentorArt() {
   );
 }
 
-const OTHER: { n: string; t: string; d: string; s?: { v: string; l: string }; badge?: "iitb" | "mentor" }[] = [
-  { n: "01", t: "Executive Leadership & Outreach", d: "Institute Internship Coordinator, IIT Bombay.", s: { v: "18%", l: "YoY internship growth" }, badge: "iitb" },
-  { n: "02", t: "Student Mentorship", d: "Mentoring juniors at IIT Bombay.", s: { v: "40+", l: "Students mentored" }, badge: "mentor" },
-  { n: "03", t: "Real-Time Anomaly & Risk Engines", d: "Feature engineering on 50K+ streaming events." },
-  { n: "04", t: "Synthetic Voice & Conversational AI", d: "Multilingual voice personas with Google Neural2 TTS." },
+const OTHER: { n: string; t: string; m?: string; d: string; pts?: string[]; s?: { v: string; l: string }; badge?: "iitb" | "mentor" }[] = [
+  {
+    n: "01",
+    t: "Executive Leadership & Outreach",
+    m: "Institute Internship Coordinator · Placement Cell · Jun '26 – Present",
+    d: "One of 24 selected from 250+ applicants to secure and streamline internships for IIT Bombay.",
+    pts: [
+      "Outreach to 250+ companies and 50+ global universities",
+      "Talks, resume sessions, GDs and interviews for 2,900+ students",
+      "Co-ran Freshmen Orientation for 1,600+ students",
+    ],
+    s: { v: "18%", l: "YoY internship growth" },
+    badge: "iitb",
+  },
+  {
+    n: "02",
+    t: "Social Entrepreneurship",
+    m: "Project Associate · Enactus IIT Bombay · Apr '25 – Apr '26",
+    d: "Part of a 6-member core team running social ventures built for lasting community impact.",
+    pts: [
+      "Reworked NGO support into an experiential art-kit platform, shaped with 7+ NGOs",
+      "Designed products and kits that keep traditional arts alive and support artisans' livelihoods",
+      "Qualified for IDEAS Level 1 and secured a ₹50K grant",
+    ],
+    s: { v: "₹50K", l: "IDEAS Level 1 grant" },
+  },
+  {
+    n: "03",
+    t: "Student Mentorship",
+    m: "Mentor · DAMP · Seasons of Code · Summer of Science",
+    d: "Helping juniors at IIT Bombay find their footing in academics and hands-on AI.",
+    pts: [
+      "One of 47 DAMP members, guiding 6+ students through the SMP programme",
+      "Led 40+ learners through DSA and Generative AI in Seasons of Code 2026",
+      "Ran an 8-week Image Generation track for 8+ students in SOS 2026",
+    ],
+    s: { v: "50+", l: "Students mentored" },
+    badge: "mentor",
+  },
 ];
 
 function SweepChar({ ch, i, n, progress, fadeIn, fadeOut, inDur = 0.04, outDur = 0.04 }: {
@@ -261,7 +295,7 @@ export function BeyondCoreStack() {
           </h3>
           <motion.div ref={trackRef} style={{ x, willChange: "transform" }} className="mt-12 flex w-max gap-6 pl-8 pr-8 will-change-transform">
             {OTHER.map((o) => (
-              <article key={o.n} className="relative flex h-[46vh] min-h-[320px] w-[min(420px,80vw)] shrink-0 flex-col overflow-hidden rounded-[28px] border border-border bg-card p-8">
+              <article key={o.n} className="relative flex min-h-[max(46vh,320px)] w-[min(420px,80vw)] shrink-0 flex-col overflow-hidden rounded-[28px] border border-border bg-card p-8">
                 {/* Faint watermark behind the text. The logo is blue-on-white, so it is
                     inverted and screen-blended: the white drops out, the line art shows. */}
                 {o.badge === "iitb" && (
@@ -284,8 +318,19 @@ export function BeyondCoreStack() {
                   </>
                 )}
                 <p className="hud relative text-sm text-primary">{o.n} //</p>
-                <h4 className="display-title relative mt-20 text-4xl">{o.t}</h4>
+                <h4 className="display-title relative mt-14 text-4xl">{o.t}</h4>
+                {o.m && <p className="hud relative mt-3 text-[10px] leading-relaxed text-primary">{o.m}</p>}
                 <p className="relative mt-4 text-muted-foreground">{o.d}</p>
+                {o.pts && (
+                  <ul className="relative mt-4 space-y-2 text-sm text-muted-foreground">
+                    {o.pts.map((pt) => (
+                      <li key={pt} className="flex gap-2.5">
+                        <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {o.s && (
                   <div className="relative mt-auto flex items-end gap-3 pt-6">
                     <span className="display-title text-6xl leading-none text-primary">{o.s.v}</span>

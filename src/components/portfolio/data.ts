@@ -220,6 +220,7 @@ export const PROJECTS: Project[] = [
     problem: "Thousands of students compete for internships every year, and the institute needs strong ties with companies and universities to create those openings.",
     approach: [
       "Selected as one of 24 coordinators from 250+ applicants.",
+      "Part of a 2-tier team of 20+ coordinators that ran the Freshmen Orientation for 1,600+ IIT Bombay students.",
       "Building relationships with 250+ companies and 50+ international universities.",
       "Coordinating pre-internship talks, resume sessions, group discussions and interviews for 2,900+ students.",
       "Used past placement data to target outreach, contributing to an 18% year-on-year rise in internships.",
