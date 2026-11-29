@@ -14,5 +14,14 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Prerender every route to static HTML so the site can be served from GitHub Pages.
+    // crawlLinks follows <Link>s from "/" to discover /about and each /projects/$slug page.
+    // filter skips static files in public/ (e.g. the resume PDF), which are copied as-is.
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      failOnError: true,
+      filter: ({ path }) => !/\.[a-z0-9]+$/i.test(path.split(/[?#]/)[0]),
+    },
   },
 });
